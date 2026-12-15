@@ -1,4 +1,3 @@
-import { DerivedProperty } from "scenerystack/axon";
 import { Vector2 } from "scenerystack/dot";
 import { Shape } from "scenerystack/kite";
 import {
@@ -14,7 +13,7 @@ import {
   VBox,
 } from "scenerystack/scenery";
 import { ResetAllButton, TimeControlNode } from "scenerystack/scenery-phet";
-import { Dialog, ScreenSummaryContent, ScreenView, type ScreenViewOptions } from "scenerystack/sim";
+import { Dialog, ScreenView, type ScreenViewOptions } from "scenerystack/sim";
 import photoUrl from "../../../assets/actual-laser.jpg";
 import { StringManager } from "../../i18n/StringManager.js";
 import Colors from "../../LasersColors.js";
@@ -26,6 +25,7 @@ import { createLaserControlHelpers } from "./createLaserControlHelpers.js";
 import { createLaserSidebar } from "./createLaserSidebar.js";
 import type { EnergyDiagramNode } from "./EnergyDiagramNode.js";
 import { createAtomStates, createLamp, createMirror } from "./LaserArtwork.js";
+import { LasersScreenSummaryContent } from "./LasersScreenSummaryContent.js";
 import { PhotonWaveRenderer } from "./PhotonWaveRenderer.js";
 import { PowerMeterNode } from "./PowerMeterNode.js";
 import { WavelengthControl } from "./WavelengthControl.js";
@@ -45,25 +45,10 @@ export class LaserScreenView extends ScreenView {
 
   public constructor(model: LaserModel, options?: ScreenViewOptions) {
     const s = StringManager.getInstance().getLab();
-    const liveProperty = new DerivedProperty(
-      [
-        s.liveStringProperty,
-        model.groundPopulationProperty,
-        model.middlePopulationProperty,
-        model.highPopulationProperty,
-        model.horizontalPhotonsProperty,
-      ],
-      (str, ...values) => values.reduce((a, v, i) => a.replace(`{${i}}`, `${v}`), str),
-    );
     super({
       ...options,
       renderer: "svg",
-      screenSummaryContent: new ScreenSummaryContent({
-        playAreaContent: s.summaryStringProperty,
-        controlAreaContent: s.controlsStringProperty,
-        interactionHintContent: s.hintStringProperty,
-        currentDetailsContent: liveProperty,
-      }),
+      screenSummaryContent: new LasersScreenSummaryContent(model),
     });
     this.model = model;
     const traversal: Node[] = [];

@@ -7,7 +7,7 @@ import {
 export class OneAtomKeyboardHelpContent extends TwoColumnKeyboardHelpContent {
   public constructor() {
     super(
-      [new BasicActionsKeyboardHelpSection()],
+      [new BasicActionsKeyboardHelpSection({ withCheckboxContent: true })],
       [new SliderControlsKeyboardHelpSection(), new TimeControlsKeyboardHelpSection()],
     );
   }
