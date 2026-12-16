@@ -26,6 +26,7 @@ export class WavelengthControl extends NumberControl {
       { tandem: Tandem.OPT_OUT, size: new Dimension2(ARTWORK.SPECTRUM_WIDTH, ARTWORK.SPECTRUM_HEIGHT) },
     );
     super(title, wavelength, range, {
+      accessibleName: title,
       tandem: Tandem.OPT_OUT,
       renderer: "svg",
       titleNodeOptions: {
