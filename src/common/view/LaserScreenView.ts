@@ -14,6 +14,7 @@ import {
 } from "scenerystack/scenery";
 import { ResetAllButton, TimeControlNode } from "scenerystack/scenery-phet";
 import { Dialog, ScreenView, type ScreenViewOptions } from "scenerystack/sim";
+import { Utterance } from "scenerystack/utterance-queue";
 import photoUrl from "../../../assets/actual-laser.jpg";
 import { StringManager } from "../../i18n/StringManager.js";
 import Colors from "../../LasersColors.js";
@@ -45,6 +46,7 @@ export class LaserScreenView extends ScreenView {
 
   public constructor(model: LaserModel, options?: ScreenViewOptions) {
     const s = StringManager.getInstance().getLab();
+    const { controls: a11yControls, responses: a11yResponses } = StringManager.getInstance().getSharedA11yStrings();
     const screenSummaryContent = options?.screenSummaryContent ?? new LasersScreenSummaryContent(model);
     super({
       ...options,
@@ -150,6 +152,7 @@ export class LaserScreenView extends ScreenView {
       const spectrum = new WavelengthControl(
         wavelength,
         pump ? s.pumpWavelengthStringProperty : s.seedWavelengthStringProperty,
+        pump ? a11yControls.pumpWavelengthHelpTextStringProperty : a11yControls.seedWavelengthHelpTextStringProperty,
       );
       spectrum.scale(VIEW.SPECTRUM_SCALE);
       traversal.push(spectrum);
@@ -160,6 +163,7 @@ export class LaserScreenView extends ScreenView {
         pump ? (model.multiple ? RATES.PUMP_MAX_MULTIPLE : RATES.PUMP_MAX_SINGLE) : RATES.SEED_RANGE.max,
         1,
         VIEW.LAMP_SLIDER_WIDTH,
+        pump ? a11yControls.pumpRateHelpTextStringProperty : a11yControls.seedRateHelpTextStringProperty,
       );
       return group(
         s.lampStringProperty,
@@ -180,6 +184,9 @@ export class LaserScreenView extends ScreenView {
         model.reflectivityProperty,
         RATES.REFLECTIVITY_RANGE.min,
         RATES.REFLECTIVITY_RANGE.max,
+        undefined,
+        undefined,
+        a11yControls.reflectivityHelpTextStringProperty,
       ),
       {
         xMargin: PANEL.X_MARGIN,
@@ -262,6 +269,7 @@ export class LaserScreenView extends ScreenView {
       RATES.SPEED_RANGE.max,
       RATES.SPEED_STEP,
       VIEW.RATE_SLIDER_WIDTH,
+      a11yControls.rateHelpTextStringProperty,
     );
     rate.right = VIEW.SIDEBAR_X - VIEW.RATE_RIGHT_GAP;
     rate.centerY = VIEW.TOOLBAR_Y + VIEW.TOOLBAR_CONTROL_Y_OFFSET;
@@ -286,6 +294,37 @@ export class LaserScreenView extends ScreenView {
     model.mirrorsProperty.link((mirrors) => {
       seedPanel.visible = seedLamp.visible = !(model.multiple || mirrors);
       reflectivity.visible = mirrors;
+    });
+
+    const levelsUtterance = new Utterance();
+    const onLevelsChanged = (threeLevels: boolean) => {
+      levelsUtterance.alert = threeLevels
+        ? a11yResponses.threeLevelsStringProperty
+        : a11yResponses.twoLevelsStringProperty;
+      this.addAccessibleContextResponse(levelsUtterance);
+    };
+    model.threeLevelsProperty.lazyLink(onLevelsChanged);
+    const mirrorsUtterance = new Utterance();
+    const onMirrorsChanged = (mirrors: boolean) => {
+      mirrorsUtterance.alert = mirrors
+        ? a11yResponses.mirrorsEnabledStringProperty
+        : a11yResponses.mirrorsDisabledStringProperty;
+      this.addAccessibleContextResponse(mirrorsUtterance);
+    };
+    model.mirrorsProperty.lazyLink(onMirrorsChanged);
+    const explodedUtterance = new Utterance({ alert: s.dangerStringProperty });
+    const onExplodedChanged = (exploded: boolean) => {
+      if (exploded) {
+        this.addAccessibleContextResponse(explodedUtterance);
+      }
+    };
+    model.explodedProperty.lazyLink(onExplodedChanged);
+    this.addDisposable({
+      dispose: () => {
+        model.threeLevelsProperty.unlink(onLevelsChanged);
+        model.mirrorsProperty.unlink(onMirrorsChanged);
+        model.explodedProperty.unlink(onExplodedChanged);
+      },
     });
     this.render();
   }

@@ -20,6 +20,27 @@
         "interactionHint": "Ajusta la longitud de onda de bombeo a la transición superior, mantén una vida intermedia larga y regula la reflectividad del espejo para sostener la emisión láser."
       },
       "currentDetails": "Población fundamental {{ground}}; intermedia {{middle}}; superior {{upper}}; fotones horizontales {{photons}}."
+    },
+    "controls": {
+      "pumpWavelengthHelpText": "Ajustar la longitud de onda de la lámpara de bombeo para coincidir con la transición al nivel superior.",
+      "seedWavelengthHelpText": "Ajustar la longitud de onda de la lámpara incidente para coincidir con la separación entre niveles.",
+      "pumpRateHelpText": "Regular cuántos fotones por segundo envía la lámpara de bombeo a la cavidad.",
+      "seedRateHelpText": "Regular cuántos fotones por segundo envía la lámpara incidente a la cavidad.",
+      "reflectivityHelpText": "Fijar la proporción de fotones que refleja el espejo derecho de vuelta a la cavidad.",
+      "rateHelpText": "Acelerar o ralentizar el ritmo de la simulación.",
+      "middleEnergyHelpText": "Subir o bajar el nivel intermedio de energía para cambiar su longitud de onda de transición.",
+      "highEnergyHelpText": "Subir o bajar el nivel superior de energía para cambiar su longitud de onda de transición.",
+      "middleLifetimeHelpText": "Ajustar cuánto tiempo permanece un átomo excitado en el nivel intermedio antes de decaer.",
+      "highLifetimeHelpText": "Ajustar cuánto tiempo permanece un átomo excitado en el nivel superior antes de decaer.",
+      "levelsHelpText": "Alternar entre un átomo de dos niveles y uno de tres niveles capaz de lograr inversión de población.",
+      "mirrorsHelpText": "Colocar espejos reflectantes en ambos extremos de la cavidad para atrapar fotones y generar un haz láser.",
+      "stimulationHelpText": "Ajustar la probabilidad de que un fotón resonante provoque emisión estimulada."
+    },
+    "responses": {
+      "twoLevels": "Se cambió a un átomo de dos niveles; partículas de la cavidad reiniciadas.",
+      "threeLevels": "Se cambió a un átomo de tres niveles; lámpara de bombeo activada y partículas reiniciadas.",
+      "mirrorsEnabled": "Espejos de la cavidad óptica activados; el control de reflectividad del espejo derecho ya está disponible.",
+      "mirrorsDisabled": "Espejos de la cavidad óptica desactivados."
     }
   },
   "preferences": {

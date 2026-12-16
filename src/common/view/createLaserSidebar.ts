@@ -21,12 +21,18 @@ export type LaserSidebar = {
 
 export function createLaserSidebar(model: LaserModel, helpers: LaserControlHelpers, traversal: Node[]): LaserSidebar {
   const s = StringManager.getInstance().getLab();
+  const a11yControls = StringManager.getInstance().getSharedA11yStrings().controls;
   const { text, slider, check, button, radios, group } = helpers;
 
   const energyDiagram = new EnergyDiagramNode(model, traversal);
   const levelGroup = group(
     s.levelsStringProperty,
-    radios(model.threeLevelsProperty, [s.twoStringProperty, s.threeStringProperty], s.levelsStringProperty),
+    radios(
+      model.threeLevelsProperty,
+      [s.twoStringProperty, s.threeStringProperty],
+      s.levelsStringProperty,
+      a11yControls.levelsHelpTextStringProperty,
+    ),
     VIEW.CHART_WIDTH,
   );
   const optionsGroup = group(
@@ -35,7 +41,7 @@ export function createLaserSidebar(model: LaserModel, helpers: LaserControlHelpe
       align: "left",
       spacing: CONTROLS.OPTIONS_SPACING,
       children: [
-        check(s.mirrorsStringProperty, model.mirrorsProperty),
+        check(s.mirrorsStringProperty, model.mirrorsProperty, a11yControls.mirrorsHelpTextStringProperty),
         check(s.showUpperStringProperty, model.showUpperProperty),
         new HBox({
           spacing: CONTROLS.OPTIONS_COLUMN_SPACING,
@@ -82,6 +88,8 @@ export function createLaserSidebar(model: LaserModel, helpers: LaserControlHelpe
           RATES.STIMULATION_RANGE.min,
           RATES.STIMULATION_RANGE.max,
           RATES.STIMULATION_STEP,
+          undefined,
+          a11yControls.stimulationHelpTextStringProperty,
         ),
       ],
     }),

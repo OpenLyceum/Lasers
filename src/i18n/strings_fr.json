@@ -20,6 +20,27 @@
         "interactionHint": "Accordez la longueur d’onde de pompe à la transition supérieure, gardez une longue durée de vie intermédiaire et réglez la réflectivité du miroir pour entretenir l’effet laser."
       },
       "currentDetails": "Population fondamentale {{ground}} ; intermédiaire {{middle}} ; supérieure {{upper}} ; photons horizontaux {{photons}}."
+    },
+    "controls": {
+      "pumpWavelengthHelpText": "Accorder la longueur d’onde de la lampe de pompage à la transition vers le niveau supérieur.",
+      "seedWavelengthHelpText": "Accorder la longueur d’onde de la lampe incidente à l’écart entre les niveaux d’énergie.",
+      "pumpRateHelpText": "Régler le nombre de photons par seconde envoyés par la lampe de pompage dans la cavité.",
+      "seedRateHelpText": "Régler le nombre de photons par seconde envoyés par la lampe incidente dans la cavité.",
+      "reflectivityHelpText": "Définir la proportion de photons réfléchis par le miroir droit vers l’intérieur de la cavité.",
+      "rateHelpText": "Accélérer ou ralentir la vitesse de la simulation.",
+      "middleEnergyHelpText": "Monter ou abaisser le niveau d’énergie intermédiaire pour modifier la longueur d’onde de transition.",
+      "highEnergyHelpText": "Monter ou abaisser le niveau d’énergie supérieur pour modifier la longueur d’onde de transition.",
+      "middleLifetimeHelpText": "Régler la durée pendant laquelle un atome excité reste au niveau intermédiaire avant de se désexciter.",
+      "highLifetimeHelpText": "Régler la durée pendant laquelle un atome excité reste au niveau supérieur avant de se désexciter.",
+      "levelsHelpText": "Basculer entre un atome à deux niveaux et un atome à trois niveaux permettant l’inversion de population.",
+      "mirrorsHelpText": "Placer des miroirs réfléchissants aux deux extrémités de la cavité pour piéger les photons et produire un faisceau laser.",
+      "stimulationHelpText": "Régler la probabilité qu’un photon résonant déclenche une émission stimulée."
+    },
+    "responses": {
+      "twoLevels": "Passage à un atome à deux niveaux ; particules de la cavité réinitialisées.",
+      "threeLevels": "Passage à un atome à trois niveaux ; lampe de pompage activée et particules réinitialisées.",
+      "mirrorsEnabled": "Miroirs de la cavité optique activés ; le réglage de réflectivité du miroir droit est disponible.",
+      "mirrorsDisabled": "Miroirs de la cavité optique désactivés."
     }
   },
   "preferences": {

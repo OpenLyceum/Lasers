@@ -16,6 +16,7 @@ export class EnergyDiagramNode extends Node {
     super();
     const m = privateModel;
     const s = StringManager.getInstance().getLab();
+    const a11yControls = StringManager.getInstance().getSharedA11yStrings().controls;
     const text = (label: string | TReadOnlyProperty<string>, size: number = FONTS.LABEL) =>
       new Text(label, { font: `${size}px sans-serif`, fill: Colors.textColorProperty });
     this.addChild(
@@ -98,6 +99,8 @@ export class EnergyDiagramNode extends Node {
         trackFillEnabled: null,
         trackStroke: null,
         accessibleName: index === 0 ? s.middleEnergyStringProperty : s.highEnergyStringProperty,
+        accessibleHelpText:
+          index === 0 ? a11yControls.middleEnergyHelpTextStringProperty : a11yControls.highEnergyHelpTextStringProperty,
         keyboardStep: ENERGY.KEYBOARD_STEP,
         shiftKeyboardStep: ENERGY.SHIFT_KEYBOARD_STEP,
       });
@@ -110,6 +113,10 @@ export class EnergyDiagramNode extends Node {
         trackSize: D.LIFETIME_TRACK,
         thumbSize: D.LIFETIME_THUMB,
         accessibleName: index === 0 ? s.middleLifetimeStringProperty : s.highLifetimeStringProperty,
+        accessibleHelpText:
+          index === 0
+            ? a11yControls.middleLifetimeHelpTextStringProperty
+            : a11yControls.highLifetimeHelpTextStringProperty,
         keyboardStep: 1,
       });
       const energyProperty = new DerivedProperty(

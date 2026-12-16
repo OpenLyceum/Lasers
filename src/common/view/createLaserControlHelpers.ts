@@ -24,13 +24,23 @@ export type LaserControlHelpers = {
     max: number,
     step?: number,
     width?: number,
+    accessibleHelpText?: TReadOnlyProperty<string>,
   ) => Node;
-  readonly check: (label: TReadOnlyProperty<string>, property: BooleanProperty) => Node;
-  readonly button: (label: TReadOnlyProperty<string>, listener: () => void) => RectangularPushButton;
+  readonly check: (
+    label: TReadOnlyProperty<string>,
+    property: BooleanProperty,
+    accessibleHelpText?: TReadOnlyProperty<string>,
+  ) => Node;
+  readonly button: (
+    label: TReadOnlyProperty<string>,
+    listener: () => void,
+    accessibleHelpText?: TReadOnlyProperty<string>,
+  ) => RectangularPushButton;
   readonly radios: (
     property: BooleanProperty,
     labels: [TReadOnlyProperty<string>, TReadOnlyProperty<string>],
     name: TReadOnlyProperty<string>,
+    accessibleHelpText?: TReadOnlyProperty<string>,
   ) => Node;
   readonly group: (title: TReadOnlyProperty<string>, content: Node, minWidth?: number) => Node;
 };
@@ -45,11 +55,13 @@ export function createLaserControlHelpers(traversal: Node[]): LaserControlHelper
     max: number,
     step = 1,
     width: number = CONTROLS.DEFAULT_SLIDER_WIDTH,
+    accessibleHelpText?: TReadOnlyProperty<string>,
   ) => {
     const control = new HSlider(property, new Range(min, max), {
       ...LASERS_SLIDER_OPTIONS,
       trackSize: new Dimension2(width, CONTROLS.TRACK_HEIGHT),
       accessibleName: label,
+      ...(accessibleHelpText && { accessibleHelpText }),
       keyboardStep: step,
       shiftKeyboardStep: step / CONTROLS.KEYBOARD_STEP_DIVISOR,
     });
@@ -75,20 +87,30 @@ export function createLaserControlHelpers(traversal: Node[]): LaserControlHelper
       ],
     });
   };
-  const check = (label: TReadOnlyProperty<string>, property: BooleanProperty) => {
+  const check = (
+    label: TReadOnlyProperty<string>,
+    property: BooleanProperty,
+    accessibleHelpText?: TReadOnlyProperty<string>,
+  ) => {
     const node = new Checkbox(property, text(label, FONTS.LABEL), {
       ...LASERS_CHECKBOX_OPTIONS,
       accessibleName: label,
+      ...(accessibleHelpText && { accessibleHelpText }),
     });
     traversal.push(node);
     return node;
   };
-  const button = (label: TReadOnlyProperty<string>, listener: () => void) => {
+  const button = (
+    label: TReadOnlyProperty<string>,
+    listener: () => void,
+    accessibleHelpText?: TReadOnlyProperty<string>,
+  ) => {
     const node = new RectangularPushButton({
       ...FLAT_RECTANGULAR_BUTTON_OPTIONS,
       baseColor: Colors.controlSurfaceColorProperty,
       content: text(label, FONTS.LABEL).mutate({ fill: Colors.controlSurfaceTextColorProperty }),
       accessibleName: label,
+      ...(accessibleHelpText && { accessibleHelpText }),
       listener,
     });
     traversal.push(node);
@@ -98,6 +120,7 @@ export function createLaserControlHelpers(traversal: Node[]): LaserControlHelper
     property: BooleanProperty,
     labels: [TReadOnlyProperty<string>, TReadOnlyProperty<string>],
     name: TReadOnlyProperty<string>,
+    accessibleHelpText?: TReadOnlyProperty<string>,
   ) => {
     const groupNode = new AquaRadioButtonGroup(
       property,
@@ -113,6 +136,7 @@ export function createLaserControlHelpers(traversal: Node[]): LaserControlHelper
           stroke: Colors.panelBorderColorProperty,
         },
         accessibleName: name,
+        ...(accessibleHelpText && { accessibleHelpText }),
       },
     );
     traversal.push(groupNode);

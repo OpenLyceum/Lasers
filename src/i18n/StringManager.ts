@@ -101,6 +101,14 @@ export class StringManager {
     return stringProperties.a11y.multipleAtoms;
   }
 
+  /** Shared accessibility strings for controls and context responses. */
+  public getSharedA11yStrings() {
+    return {
+      controls: stringProperties.a11y.controls,
+      responses: stringProperties.a11y.responses,
+    };
+  }
+
   /**
    * Simulation-specific preference labels shown in Preferences → Simulation.
    */

@@ -10,7 +10,11 @@ import { FLAT_RECTANGULAR_BUTTON_OPTIONS } from "../LasersButtonOptions.js";
 
 /** WavelengthNumberControl's spectrum is a small bitmap. Use an SVG gradient at every zoom instead. */
 export class WavelengthControl extends NumberControl {
-  public constructor(wavelength: NumberProperty, title: TReadOnlyProperty<string>) {
+  public constructor(
+    wavelength: NumberProperty,
+    title: TReadOnlyProperty<string>,
+    accessibleHelpText?: TReadOnlyProperty<string>,
+  ) {
     const range = WAVELENGTH.RANGE;
     const gradient = new LinearGradient(0, 0, ARTWORK.SPECTRUM_WIDTH, 0);
     for (let nm = range.min; nm <= range.max; nm += ARTWORK.SPECTRUM_STEP) {
@@ -27,6 +31,7 @@ export class WavelengthControl extends NumberControl {
     );
     super(title, wavelength, range, {
       accessibleName: title,
+      ...(accessibleHelpText && { accessibleHelpText }),
       tandem: Tandem.OPT_OUT,
       renderer: "svg",
       titleNodeOptions: {

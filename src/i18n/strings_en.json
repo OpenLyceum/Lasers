@@ -20,6 +20,27 @@
         "interactionHint": "Match the pump wavelength to the upper transition, keep a long middle-level lifetime, and adjust mirror reflectivity to sustain lasing."
       },
       "currentDetails": "Ground population {{ground}}; middle population {{middle}}; upper population {{upper}}; horizontal photons {{photons}}."
+    },
+    "controls": {
+      "pumpWavelengthHelpText": "Tune the pump lamp wavelength to match the upper energy-level transition.",
+      "seedWavelengthHelpText": "Tune the incident lamp wavelength to match the energy gap between levels.",
+      "pumpRateHelpText": "Adjust how many photons per second the pump lamp sends into the cavity.",
+      "seedRateHelpText": "Adjust how many photons per second the incident lamp sends into the cavity.",
+      "reflectivityHelpText": "Set the fraction of photons reflected by the right mirror back into the cavity.",
+      "rateHelpText": "Speed up or slow down the simulation clock.",
+      "middleEnergyHelpText": "Raise or lower the middle energy level to change its transition wavelength.",
+      "highEnergyHelpText": "Raise or lower the upper energy level to change its transition wavelength.",
+      "middleLifetimeHelpText": "Adjust how long an excited atom stays in the middle state before decaying.",
+      "highLifetimeHelpText": "Adjust how long an excited atom stays in the upper state before decaying.",
+      "levelsHelpText": "Switch between a two-level atom and a three-level atom capable of population inversion.",
+      "mirrorsHelpText": "Place reflective mirrors on both ends of the cavity to trap photons and build a laser beam.",
+      "stimulationHelpText": "Adjust how likely a resonant photon is to trigger stimulated emission."
+    },
+    "responses": {
+      "twoLevels": "Switched to a two-level atom; cavity particles reset.",
+      "threeLevels": "Switched to a three-level atom; pump lamp enabled and cavity particles reset.",
+      "mirrorsEnabled": "Optical cavity mirrors enabled; right mirror reflectivity control is now available.",
+      "mirrorsDisabled": "Optical cavity mirrors disabled."
     }
   },
   "preferences": {
