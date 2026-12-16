@@ -7,26 +7,29 @@ Upstream inventory and attribution: [upstream.md](./upstream.md).
 
 ```
 main.ts
-  ├─ OneAtomScreen       → OneAtomModel  → LaserScreenView
-  └─ MultipleAtomsScreen → MultipleAtomsModel → LaserScreenView
+  ├─ OneAtomScreen       → OneAtomModel       → OneAtomScreenView (extends LaserScreenView)
+  └─ MultipleAtomsScreen → MultipleAtomsModel → MultipleAtomsScreenView (extends LaserScreenView)
 
 src/common/model/
   └─ LaserModel.ts          shared physics; owned Atom/Photon records + seeded RNG;
                             aggregate NumberProperty / BooleanProperty readouts
 
 src/common/view/
-  ├─ LaserScreenView.ts     apparatus, lamps, gauges, energy chart, controls
-  ├─ LaserArtwork.ts        SVG cavity / lamps / mirrors / photons / wave
-  └─ …                      wavelength controls, dialogs, screen summaries
+  ├─ LaserScreenView.ts             apparatus, lamps, gauges, energy chart, controls
+  ├─ LasersScreenSummaryContent.ts  shared accessible screen summary with live populations
+  ├─ LaserArtwork.ts                SVG cavity / lamps / mirrors / photons / wave
+  ├─ WavelengthControl.ts           SVG spectrum slider with accessibleName
+  └─ …                              EnergyDiagramNode, PowerMeterNode, PhotonWaveRenderer, sidebar helpers
 
-src/one-atom/               stationary single atom; two levels; seed by default
-src/multiple-atoms/         30 moving atoms; three levels; pump by default
+src/one-atom/               stationary single atom; two levels; seed by default; OneAtomKeyboardHelpContent
+src/multiple-atoms/         30 moving atoms; three levels; pump by default; MultipleAtomsKeyboardHelpContent
+src/preferences/            lasersQueryParameters + Preferences dialog
 src/i18n/                   en / es / fr via StringManager
 ```
 
 Both screens construct independent `LaserModel` instances (same class,
-`multiple` flag) and the same accessible `LaserScreenView`. There is no
-cross-screen state.
+`multiple` flag) and subclasses of the shared accessible `LaserScreenView`.
+There is no cross-screen state.
 
 ## Principles
 
@@ -43,6 +46,13 @@ cross-screen state.
 - **Energy levels as accessible controls.** Level lines are `VSlider` thumbs;
   lifetimes sit beside them. Middle and upper energy ranges do not overlap, so
   ordering cannot invert. Advanced stimulation options live in a dialog.
+- **Accessibility & keyboard help.** `LasersScreenSummaryContent` (in its own
+  class under `src/common/view/`) derives a live summary over level populations
+  and horizontal cavity photons and disposes its `DerivedProperty` on teardown.
+  `OneAtomKeyboardHelpContent` and `MultipleAtomsKeyboardHelpContent` pair
+  `BasicActionsKeyboardHelpSection({ withCheckboxContent: true })` with
+  `SliderControlsKeyboardHelpSection` and `TimeControlsKeyboardHelpSection`.
+  `WavelengthControl` passes its localized title as `accessibleName`.
 
 ## Defaults by screen
 
@@ -72,12 +82,23 @@ photons.
 
 ## Verification
 
-- Unit / disposal tests on `OneAtomModel` and `MultipleAtomsModel` (source-defined
-  scenarios; not a live Java oracle).
-- Browser: keyboard-driven Playwright on both screens, photo dialog, narrow
-  viewport; pointer and keyboard fuzz (`FUZZ_PORT=5187`).
-- Commands: `npm run lint && npm run check && npm run build && npm test`; browser
-  and fuzz scripts in README.md.
+Requires Node >= 26 (`engines.node` / `devEngines.runtime`).
+
+- **Unit & disposal tests** (`npm test`, Vitest with `happy-dom` and `--expose-gc`):
+  `tests/LaserModel.test.ts` (source-defined scenarios; not a live Java oracle)
+  and `tests/memory-leak.test.ts` (covering `LaserModel` single/multiple,
+  `OneAtomModel`, `MultipleAtomsModel`, and `LasersScreenSummaryContent` via
+  `tests/helpers/memoryLeak.ts`, plus inherited `dispose()` checks).
+- **Architecture & Biome plugins:** `tests/architecture.node-test.ts` and
+  `tests/biome-plugins.node-test.ts` (`npm run test:architecture`), plus
+  `npm run check:architecture` and `npm run check:unused`.
+- **Browser, fuzz & soak:** keyboard-driven Playwright on both screens, photo
+  dialog, and narrow viewport in `tests/browser/lasers.spec.ts`
+  (`npm run test:browser`); pointer and keyboard fuzz in `tests/fuzz/fuzz.spec.ts`
+  (`npm run test:fuzz`); headless and browser memory soaks in
+  `tests/soak/headless.soak.ts` and `tests/soak/browser.spec.ts`
+  (`npm run test:soak`).
+- Commands: `npm run lint && npm run check && npm run check:architecture && npm run check:unused && npm run build && npm test`.
 
 ## Private-phase note
 
