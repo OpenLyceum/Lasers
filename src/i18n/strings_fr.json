@@ -7,19 +7,19 @@
   "a11y": {
     "oneAtom": {
       "screenSummary": {
-        "playArea": "Des atomes dans une cavité absorbent la lumière résonante et émettent des photons.",
-        "controlArea": "Les curseurs règlent les lampes, niveaux et durées. Les cases règlent la cavité et l’affichage.",
-        "interactionHint": "Essayez trois niveaux, accordez la pompe à la transition supérieure, puis activez les miroirs."
+        "playArea": "Un atome fixe dans une cavité absorbe des photons résonants d’une lampe et émet des photons spontanément ou par émission stimulée, à côté de son diagramme de niveaux d’énergie.",
+        "controlArea": "Utilisez les curseurs pour régler l’intensité et la longueur d’onde de la lampe, les niveaux d’énergie et les durées de vie. Passez de deux à trois niveaux, modifiez l’affichage ou mettez en pause, avancez d’un pas et réinitialisez.",
+        "interactionHint": "Accordez la longueur d’onde de la lampe à l’écart entre niveaux, puis augmentez l’intensité pour observer l’absorption et l’émission stimulée."
       },
-      "currentDetails": "Des atomes dans une cavité absorbent la lumière résonante et émettent des photons."
+      "currentDetails": "Population fondamentale {{ground}} ; intermédiaire {{middle}} ; supérieure {{upper}} ; photons horizontaux {{photons}}."
     },
     "multipleAtoms": {
       "screenSummary": {
-        "playArea": "Des atomes dans une cavité absorbent la lumière résonante et émettent des photons.",
-        "controlArea": "Les curseurs règlent les lampes, niveaux et durées. Les cases règlent la cavité et l’affichage.",
-        "interactionHint": "Essayez trois niveaux, accordez la pompe à la transition supérieure, puis activez les miroirs."
+        "playArea": "Trente atomes en mouvement dans une cavité optique munie de miroirs absorbent la lumière de pompage pour créer une inversion de population et une émission stimulée, à côté d’un diagramme de niveaux et d’un wattmètre.",
+        "controlArea": "Utilisez les curseurs pour régler le pompage optique, la réflectivité du miroir, les niveaux d’énergie et les durées de vie. Activez les miroirs et les options d’affichage, ou mettez en pause, avancez d’un pas et réinitialisez le laser.",
+        "interactionHint": "Accordez la longueur d’onde de pompe à la transition supérieure, gardez une longue durée de vie intermédiaire et réglez la réflectivité du miroir pour entretenir l’effet laser."
       },
-      "currentDetails": "Des atomes dans une cavité absorbent la lumière résonante et émettent des photons."
+      "currentDetails": "Population fondamentale {{ground}} ; intermédiaire {{middle}} ; supérieure {{upper}} ; photons horizontaux {{photons}}."
     }
   },
   "preferences": {
@@ -35,34 +35,16 @@
     "middleLifetime": "Durée intermédiaire (ms du modèle)",
     "highLifetime": "Durée supérieure (ms du modèle)",
     "reflectivity": "Réflectivité du miroir droit (%)",
-    "threeLevels": "Trois niveaux d’énergie",
     "mirrors": "Activer les miroirs",
     "showUpper": "Photons du niveau supérieur",
-    "beam": "Lampe en faisceau",
-    "wave": "Transition basse en onde",
-    "speed": "Vitesse de simulation",
-    "playing": "Lecture / pause",
-    "step": "Un pas",
     "allStimulated": "Toutes les transitions stimulées",
     "stimulation": "Probabilité de stimulation",
     "photo": "Photographie d’un laser",
     "photoDescription": "Laser hélium–néon sans son capot. La lueur rose provient de la décharge électrique dans le gaz à l’intérieur du tube.",
     "photoCredit": "<a href=\"{{source}}\">Muraer / Wikimedia Commons</a> · <a href=\"{{license}}\">CC BY-SA 3.0</a> · Image redimensionnée.",
-    "close": "Fermer",
-    "oneTitle": "Absorption et émission",
-    "manyTitle": "Inversion de population et effet laser",
     "energyTitle": "Configurer les niveaux électroniques",
-    "pumpTitle": "Pompage optique",
-    "seedTitle": "Lumière incidente et temps",
-    "status": "Fondamental : {0} • Intermédiaire : {1} • Supérieur : {2}",
-    "power": "Photons en cavité : {0} • Sortie : {1} photons/s",
     "lasing": "Effet laser",
     "danger": "Le laser a explosé ! Réinitialisez pour recommencer.",
-    "legend": "Atomes gris / rouges / bleus : fondamental / intermédiaire / supérieur. Points : photons.",
-    "hint": "Essayez trois niveaux, accordez la pompe à la transition supérieure, puis activez les miroirs.",
-    "summary": "Des atomes dans une cavité absorbent la lumière résonante et émettent des photons.",
-    "controls": "Les curseurs règlent les lampes, niveaux et durées. Les cases règlent la cavité et l’affichage.",
-    "live": "Population fondamentale {0} ; intermédiaire {1} ; supérieure {2} ; photons horizontaux {3}.",
     "lamp": "Lampe",
     "levels": "Niveaux d’énergie",
     "two": "Deux",
@@ -80,10 +62,6 @@
     "energyAxis": "Énergie (eV)",
     "advanced": "Options avancées",
     "rate": "Vitesse",
-    "legendTitle": "Légende",
-    "atomLabel": "Atome",
-    "electron": "Électron",
-    "photonLabel": "Photon",
     "levelHint": "Glissez un niveau pour changer son énergie."
   }
 }

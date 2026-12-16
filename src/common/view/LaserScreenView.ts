@@ -45,10 +45,11 @@ export class LaserScreenView extends ScreenView {
 
   public constructor(model: LaserModel, options?: ScreenViewOptions) {
     const s = StringManager.getInstance().getLab();
+    const screenSummaryContent = options?.screenSummaryContent ?? new LasersScreenSummaryContent(model);
     super({
       ...options,
       renderer: "svg",
-      screenSummaryContent: new LasersScreenSummaryContent(model),
+      screenSummaryContent,
     });
     this.model = model;
     const traversal: Node[] = [];

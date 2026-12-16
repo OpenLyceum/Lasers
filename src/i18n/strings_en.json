@@ -7,19 +7,19 @@
   "a11y": {
     "oneAtom": {
       "screenSummary": {
-        "playArea": "Atoms in a cavity absorb resonant light and emit photons. Adjust levels, lamps, lifetimes, and mirrors.",
-        "controlArea": "Use sliders to configure light and energy levels. Checkboxes change the cavity and display. Pause, step, or reset the experiment.",
-        "interactionHint": "Try three levels, match the pump wavelength to the upper transition, then enable mirrors."
+        "playArea": "A single stationary atom in a cavity absorbs resonant photons from a lamp and emits photons spontaneously or by stimulation, beside its energy-level diagram.",
+        "controlArea": "Use sliders to adjust lamp intensity, wavelength, energy levels, and lifetimes. Switch between two and three levels, change display options, or pause, step, and reset.",
+        "interactionHint": "Match the lamp wavelength to the energy-level gap, then turn up the lamp to observe absorption and stimulated emission."
       },
-      "currentDetails": "Atoms in a cavity absorb resonant light and emit photons. Adjust levels, lamps, lifetimes, and mirrors."
+      "currentDetails": "Ground population {{ground}}; middle population {{middle}}; upper population {{upper}}; horizontal photons {{photons}}."
     },
     "multipleAtoms": {
       "screenSummary": {
-        "playArea": "Atoms in a cavity absorb resonant light and emit photons. Adjust levels, lamps, lifetimes, and mirrors.",
-        "controlArea": "Use sliders to configure light and energy levels. Checkboxes change the cavity and display. Pause, step, or reset the experiment.",
-        "interactionHint": "Try three levels, match the pump wavelength to the upper transition, then enable mirrors."
+        "playArea": "Thirty moving atoms in an optical cavity with mirrors absorb pump light and build population inversion and stimulated emission, shown beside an energy-level diagram and power meter.",
+        "controlArea": "Use sliders to adjust optical pumping, mirror reflectivity, energy levels, and lifetimes. Toggle mirrors and display options, or pause, step, and reset the laser.",
+        "interactionHint": "Match the pump wavelength to the upper transition, keep a long middle-level lifetime, and adjust mirror reflectivity to sustain lasing."
       },
-      "currentDetails": "Atoms in a cavity absorb resonant light and emit photons. Adjust levels, lamps, lifetimes, and mirrors."
+      "currentDetails": "Ground population {{ground}}; middle population {{middle}}; upper population {{upper}}; horizontal photons {{photons}}."
     }
   },
   "preferences": {
@@ -35,34 +35,16 @@
     "middleLifetime": "Middle lifetime (model ms)",
     "highLifetime": "Upper lifetime (model ms)",
     "reflectivity": "Right mirror reflectivity (%)",
-    "threeLevels": "Three energy levels",
     "mirrors": "Enable mirrors",
     "showUpper": "Show upper-state photons",
-    "beam": "Lamp as beam",
-    "wave": "Lower transition as wave",
-    "speed": "Simulation rate",
-    "playing": "Play / pause",
-    "step": "Step",
     "allStimulated": "All stimulated transitions",
     "stimulation": "Stimulation probability",
     "photo": "Actual laser photograph",
     "photoDescription": "Helium–neon laser with its cover removed. The pink glow comes from the gas discharge inside the tube.",
     "photoCredit": "<a href=\"{{source}}\">Muraer / Wikimedia Commons</a> · <a href=\"{{license}}\">CC BY-SA 3.0</a> · Resized.",
-    "close": "Close",
-    "oneTitle": "Absorption and emission",
-    "manyTitle": "Population inversion and lasing",
     "energyTitle": "Configure electronic energy levels",
-    "pumpTitle": "Optical pumping",
-    "seedTitle": "Seed light and time",
-    "status": "Ground: {0}  •  Middle: {1}  •  Upper: {2}",
-    "power": "Cavity photons: {0}  •  Output: {1} photons/s",
     "lasing": "Lasing",
     "danger": "Your laser blew up! Reset All to restart.",
-    "legend": "Atoms: gray / red / blue = ground / middle / upper. Dots = photons.",
-    "hint": "Try three levels, match the pump wavelength to the upper transition, then enable mirrors.",
-    "summary": "Atoms in a cavity absorb resonant light and emit photons. Adjust levels, lamps, lifetimes, and mirrors.",
-    "controls": "Use sliders to configure light and energy levels. Checkboxes change the cavity and display. Pause, step, or reset the experiment.",
-    "live": "Ground population {0}; middle population {1}; upper population {2}; horizontal photons {3}.",
     "lamp": "Lamp Control",
     "levels": "Energy Levels",
     "two": "Two",
@@ -80,10 +62,6 @@
     "energyAxis": "Energy (eV)",
     "advanced": "Advanced options",
     "rate": "Simulation rate",
-    "legendTitle": "Legend",
-    "atomLabel": "Atom",
-    "electron": "Electron",
-    "photonLabel": "Photon",
     "levelHint": "Drag an energy level to change its energy."
   }
 }

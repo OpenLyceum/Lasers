@@ -2,10 +2,13 @@ import { describe, expect, it } from "vitest";
 import { LaserModel } from "../src/common/model/LaserModel.js";
 import { LasersScreenSummaryContent } from "../src/common/view/LasersScreenSummaryContent.js";
 import { MultipleAtomsModel } from "../src/multiple-atoms/model/MultipleAtomsModel.js";
+import { MultipleAtomsScreenSummaryContent } from "../src/multiple-atoms/view/MultipleAtomsScreenSummaryContent.js";
 import { OneAtomModel } from "../src/one-atom/model/OneAtomModel.js";
+import { OneAtomScreenSummaryContent } from "../src/one-atom/view/OneAtomScreenSummaryContent.js";
 import { describeDisposalLeaks } from "./helpers/memoryLeak.js";
 
-const summaryModel = new OneAtomModel();
+const oneAtomSummaryModel = new OneAtomModel();
+const multipleAtomsSummaryModel = new MultipleAtomsModel();
 
 describeDisposalLeaks([
   { name: "One atom model", create: () => new LaserModel(false) },
@@ -14,8 +17,18 @@ describeDisposalLeaks([
   { name: "MultipleAtomsModel", create: () => new MultipleAtomsModel() },
   {
     name: "LasersScreenSummaryContent",
-    create: () => new LasersScreenSummaryContent(summaryModel),
-    keepAlive: () => [summaryModel],
+    create: () => new LasersScreenSummaryContent(oneAtomSummaryModel),
+    keepAlive: () => [oneAtomSummaryModel],
+  },
+  {
+    name: "OneAtomScreenSummaryContent",
+    create: () => new OneAtomScreenSummaryContent(oneAtomSummaryModel),
+    keepAlive: () => [oneAtomSummaryModel],
+  },
+  {
+    name: "MultipleAtomsScreenSummaryContent",
+    create: () => new MultipleAtomsScreenSummaryContent(multipleAtomsSummaryModel),
+    keepAlive: () => [multipleAtomsSummaryModel],
   },
 ]);
 

@@ -7,19 +7,19 @@
   "a11y": {
     "oneAtom": {
       "screenSummary": {
-        "playArea": "Los átomos absorben luz resonante y emiten fotones en una cavidad.",
-        "controlArea": "Los deslizadores ajustan luz, niveles y vidas. Las casillas cambian la cavidad y la vista.",
-        "interactionHint": "Prueba tres niveles, ajusta el bombeo a la transición superior y activa los espejos."
+        "playArea": "Un único átomo fijo en una cavidad absorbe fotones resonantes de una lámpara y emite fotones de forma espontánea o estimulada, junto a su diagrama de niveles de energía.",
+        "controlArea": "Usa los deslizadores para ajustar la intensidad y longitud de onda de la lámpara, los niveles de energía y las vidas medias. Cambia entre dos y tres niveles, ajusta las opciones de vista o pausa, avanza un paso y reinicia.",
+        "interactionHint": "Ajusta la longitud de onda de la lámpara a la separación entre niveles y sube la intensidad para observar absorción y emisión estimulada."
       },
-      "currentDetails": "Los átomos absorben luz resonante y emiten fotones en una cavidad."
+      "currentDetails": "Población fundamental {{ground}}; intermedia {{middle}}; superior {{upper}}; fotones horizontales {{photons}}."
     },
     "multipleAtoms": {
       "screenSummary": {
-        "playArea": "Los átomos absorben luz resonante y emiten fotones en una cavidad.",
-        "controlArea": "Los deslizadores ajustan luz, niveles y vidas. Las casillas cambian la cavidad y la vista.",
-        "interactionHint": "Prueba tres niveles, ajusta el bombeo a la transición superior y activa los espejos."
+        "playArea": "Treinta átomos en movimiento dentro de una cavidad óptica con espejos absorben luz de bombeo y generan inversión de población y emisión estimulada, junto a un diagrama de niveles y un medidor de potencia.",
+        "controlArea": "Usa los deslizadores para ajustar el bombeo óptico, la reflectividad del espejo, los niveles de energía y las vidas medias. Activa los espejos y las opciones de vista, o pausa, avanza un paso y reinicia el láser.",
+        "interactionHint": "Ajusta la longitud de onda de bombeo a la transición superior, mantén una vida intermedia larga y regula la reflectividad del espejo para sostener la emisión láser."
       },
-      "currentDetails": "Los átomos absorben luz resonante y emiten fotones en una cavidad."
+      "currentDetails": "Población fundamental {{ground}}; intermedia {{middle}}; superior {{upper}}; fotones horizontales {{photons}}."
     }
   },
   "preferences": {
@@ -35,34 +35,16 @@
     "middleLifetime": "Vida intermedia (ms del modelo)",
     "highLifetime": "Vida superior (ms del modelo)",
     "reflectivity": "Reflectividad del espejo derecho (%)",
-    "threeLevels": "Tres niveles de energía",
     "mirrors": "Activar espejos",
     "showUpper": "Fotones del nivel superior",
-    "beam": "Lámpara como haz",
-    "wave": "Transición inferior como onda",
-    "speed": "Velocidad de simulación",
-    "playing": "Reproducir / pausar",
-    "step": "Un paso",
     "allStimulated": "Todas las transiciones estimuladas",
     "stimulation": "Probabilidad de estimulación",
     "photo": "Fotografía de un láser",
     "photoDescription": "Láser de helio–neón sin su cubierta. El brillo rosado proviene de la descarga eléctrica en el gas dentro del tubo.",
     "photoCredit": "<a href=\"{{source}}\">Muraer / Wikimedia Commons</a> · <a href=\"{{license}}\">CC BY-SA 3.0</a> · Imagen redimensionada.",
-    "close": "Cerrar",
-    "oneTitle": "Absorción y emisión",
-    "manyTitle": "Inversión de población y emisión láser",
     "energyTitle": "Configurar niveles electrónicos",
-    "pumpTitle": "Bombeo óptico",
-    "seedTitle": "Luz incidente y tiempo",
-    "status": "Fundamental: {0} • Intermedio: {1} • Superior: {2}",
-    "power": "Fotones en cavidad: {0} • Salida: {1} fotones/s",
     "lasing": "Emisión láser",
     "danger": "¡El láser explotó! Reinicia para continuar.",
-    "legend": "Átomos grises / rojos / azules: fundamental / intermedio / superior. Puntos: fotones.",
-    "hint": "Prueba tres niveles, ajusta el bombeo a la transición superior y activa los espejos.",
-    "summary": "Los átomos absorben luz resonante y emiten fotones en una cavidad.",
-    "controls": "Los deslizadores ajustan luz, niveles y vidas. Las casillas cambian la cavidad y la vista.",
-    "live": "Población fundamental {0}; intermedia {1}; superior {2}; fotones horizontales {3}.",
     "lamp": "Lámpara",
     "levels": "Niveles de energía",
     "two": "Dos",
@@ -80,10 +62,6 @@
     "energyAxis": "Energía (eV)",
     "advanced": "Opciones avanzadas",
     "rate": "Velocidad",
-    "legendTitle": "Leyenda",
-    "atomLabel": "Átomo",
-    "electron": "Electrón",
-    "photonLabel": "Fotón",
     "levelHint": "Arrastra un nivel para cambiar su energía."
   }
 }
