@@ -46,6 +46,12 @@ Use Node 26. Run `npm run lint && npm run check && npm run build && npm test`. B
 
 ## Compliance carve-outs
 
+None. This sim follows the template, the compliance audit and the skill probes without approved deviations.
+
+## Design decisions
+
+Deliberate departures from fleet conventions, kept here to explain them. No Baton check reads this section; exemptions a check needs stay under Compliance carve-outs.
+
 - **`assets/`:** contains reference imagery beyond the usual `public/icons/` set; documented in `assets/README.md`.
 
 ## Accessibility
