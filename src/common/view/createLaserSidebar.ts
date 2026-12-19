@@ -20,7 +20,7 @@ export type LaserSidebar = {
 };
 
 export function createLaserSidebar(model: LaserModel, helpers: LaserControlHelpers, traversal: Node[]): LaserSidebar {
-  const s = StringManager.getInstance().getLab();
+  const s = StringManager.getInstance().getLabStrings();
   const a11yControls = StringManager.getInstance().getSharedA11yStrings().controls;
   const { text, slider, check, button, radios, group } = helpers;
 

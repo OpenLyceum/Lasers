@@ -112,8 +112,13 @@ export class StringManager {
   /**
    * Simulation-specific preference labels shown in Preferences → Simulation.
    */
-  public getLab() {
+  public getLabStrings() {
     return stringProperties.lab;
+  }
+
+  /** Accessibility strings for every screen, one group per screen key. */
+  public getA11yStrings() {
+    return stringProperties.a11y;
   }
 
   public getPreferences() {
