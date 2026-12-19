@@ -19,7 +19,7 @@ export class PowerMeterNode extends Node {
 
   public constructor(model: LaserModel) {
     super();
-    const s = StringManager.getInstance().getLab();
+    const s = StringManager.getInstance().getLabStrings();
     const text = (label: string | TReadOnlyProperty<string>, size: number = FONTS.CONTROL) =>
       new Text(label, { font: `${size}px sans-serif`, fill: Colors.textColorProperty });
 

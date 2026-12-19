@@ -45,7 +45,7 @@ export class LaserScreenView extends ScreenView {
   private readonly photons: PhotonWaveRenderer;
 
   public constructor(model: LaserModel, options?: ScreenViewOptions) {
-    const s = StringManager.getInstance().getLab();
+    const s = StringManager.getInstance().getLabStrings();
     const { controls: a11yControls, responses: a11yResponses } = StringManager.getInstance().getSharedA11yStrings();
     const screenSummaryContent = options?.screenSummaryContent ?? new LasersScreenSummaryContent(model);
     super({

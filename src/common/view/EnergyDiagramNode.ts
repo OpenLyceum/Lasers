@@ -15,7 +15,7 @@ export class EnergyDiagramNode extends Node {
   public constructor(privateModel: LaserModel, traversal: Node[]) {
     super();
     const m = privateModel;
-    const s = StringManager.getInstance().getLab();
+    const s = StringManager.getInstance().getLabStrings();
     const a11yControls = StringManager.getInstance().getSharedA11yStrings().controls;
     const text = (label: string | TReadOnlyProperty<string>, size: number = FONTS.LABEL) =>
       new Text(label, { font: `${size}px sans-serif`, fill: Colors.textColorProperty });
