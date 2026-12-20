@@ -26,18 +26,13 @@ SceneryStack port of PhET legacy Java Lasers (SVN r75234). Two independent scree
 
 ## Model
 
-Model randomness is seeded and integration uses fixed 1/120 s substeps. Atom/photon records are owned by the model; aggregate populations are observable Properties. Models dispose all Properties and their level-change listener. Views live for the simulation lifetime.
+Educator physics, quantities and defaults: [`doc/model.md`](doc/model.md). Architecture and design rationale: [`doc/implementation-notes.md`](doc/implementation-notes.md).
 
-| Screen | Folder | Content |
-|---|---|---|
-| One Atom | `src/one-atom/` | Stationary atom; two levels by default; seed beam; no pump or mirrors at start |
-| Multiple Atoms | `src/multiple-atoms/` | 30 moving atoms; three levels; pump beam; no seed control at start |
-
-`LaserModel.ts` keeps owned mutable particle records and a seeded RNG so hundreds of short-lived photons do not each allocate Properties; aggregate readouts remain observable.
+`LaserModel.ts` uses fixed `1/120 s` substeps, a seeded RNG, and owned mutable `Atom`/`Photon` records (refreshing aggregate Properties each step rather than allocating per-photon Properties). Models dispose all owned Properties and their level-change listener; views live for the simulation lifetime.
 
 ## Testing
 
-Use Node 26. Run `npm run lint && npm run check && npm run build && npm test`. Browser tests: `FUZZ_PORT=5187 npx playwright test tests/browser`. Fuzz: `FUZZ_PORT=5187 npm run test:fuzz`. Vitest uses happy-dom and the template leak harness; cover `OneAtomModel` and `MultipleAtomsModel` disposal.
+Run `npm run lint && npm run check && npm run build && npm test`. Browser suite: `FUZZ_PORT=5187 npx playwright test tests/browser`. Fuzz: `FUZZ_PORT=5187 npm run test:fuzz`.
 
 ## Development notes
 
