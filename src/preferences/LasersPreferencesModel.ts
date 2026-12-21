@@ -2,8 +2,10 @@
  * LasersPreferencesModel.ts
  *
  * Model for the simulation-specific preferences shown in Preferences →
- * Simulation. Currently empty — add Properties here when the sim gains real
- * preferences (and optional matching startup query parameters).
+ * Simulation. Currently empty: the sim's query parameters (`mirrors`,
+ * `lowerTransitionView`, `stimulationProbability`) are startup presets read by
+ * both screens, because the play area already has live controls for each.
+ * Add Properties here when the sim gains real preferences.
  * The constructor keeps an optional tandem so main.ts can pass one without
  * changing call sites when preferences are added later.
  */

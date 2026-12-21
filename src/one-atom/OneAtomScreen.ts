@@ -15,6 +15,7 @@ import { Screen } from "scenerystack/sim";
 import type { Tandem } from "scenerystack/tandem";
 import { createOneAtomIcon } from "../common/LasersScreenIcons.js";
 import LasersColors from "../LasersColors.js";
+import lasersQueryParameters from "../preferences/lasersQueryParameters.js";
 import { OneAtomModel } from "./model/OneAtomModel.js";
 import { OneAtomKeyboardHelpContent } from "./view/OneAtomKeyboardHelpContent.js";
 import { OneAtomScreenView } from "./view/OneAtomScreenView.js";
@@ -26,7 +27,12 @@ export class OneAtomScreen extends Screen<OneAtomModel, OneAtomScreenView> {
   public constructor(options: OneAtomScreenOptions) {
     super(
       // Model factory — called once when the screen is first shown
-      () => new OneAtomModel(),
+      () =>
+        new OneAtomModel({
+          mirrors: lasersQueryParameters.mirrors,
+          waveView: lasersQueryParameters.lowerTransitionView === "wave",
+          stimulation: lasersQueryParameters.stimulationProbability,
+        }),
       // View factory — receives the model instance
       (model) =>
         new OneAtomScreenView(model, {

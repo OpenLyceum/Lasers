@@ -23,12 +23,28 @@ src/common/view/
   └─ EnergyDiagramNode.ts, PowerMeterNode.ts, PhotonWaveRenderer.ts, …
 
 src/Lasers{Colors,Constants,Namespace}.ts
-src/preferences/                 LasersPreferencesModel / Node, lasersQueryParameters (currently empty)
+src/preferences/                 lasersQueryParameters (startup presets); LasersPreferencesModel / Node (empty)
 src/i18n/                        en / es / fr via StringManager
 ```
 
 Both screens instantiate `LaserModel` (parameterised by a `multiple` flag and initial level/lamp
 settings) and extend `LaserScreenView`; no state is shared across screens.
+
+## Query parameters
+
+Declared and documented in `src/preferences/lasersQueryParameters.ts`; all are `public`. They are
+startup presets, not live preferences: each already has a live control (Mirrors checkbox, Lower
+Transition radio buttons, the Advanced dialog's stimulation slider), so both screens pass them to
+`LaserModel` as `LaserModelOptions` and Reset All returns to them. Preferences → Simulation stays
+empty.
+
+| Parameter | Type | Default | Sets |
+|---|---|---|---|
+| `mirrors` | boolean | `false` | `mirrorsProperty` (on One Atom this also stops the seed lamp, which runs only with mirrors off) |
+| `lowerTransitionView` | `photons` \| `wave` | `photons` | `waveProperty` |
+| `stimulationProbability` | number in `RATES.STIMULATION_RANGE` (0–1) | `RATES.STIMULATION_DEFAULT` (0.2) | `stimulationProperty` |
+
+Example: `?screens=2&mirrors=true&stimulationProbability=0.6`.
 
 ## Key design decisions
 
@@ -64,8 +80,8 @@ settings) and extend `LaserScreenView`; no state is shared across screens.
 
 - `tests/LaserModel.test.ts` — deterministic model scenarios: absorption within `±0.05 eV`,
   stimulated emission direction and cascade rules, spontaneous lifetime sampling, `(R/100)²`
-  output-mirror reflection, lasing (`40`) and overload (`300`) thresholds, pause/step determinism
-  and reset.
+  output-mirror reflection, lasing (`40`) and overload (`300`) thresholds, pause/step determinism,
+  reset, and the query-parameter startup presets surviving reset.
 - `tests/memory-leak.test.ts` — WeakRef/GC disposal checks on `LaserModel` (single and multiple),
   `OneAtomModel`, `MultipleAtomsModel` and `LasersScreenSummaryContent`.
 - `tests/browser/lasers.spec.ts` (`npm run test:browser`) — Playwright keyboard-driven checks on

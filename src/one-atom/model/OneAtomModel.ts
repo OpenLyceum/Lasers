@@ -1,6 +1,6 @@
-import { LaserModel } from "../../common/model/LaserModel.js";
+import { LaserModel, type LaserModelOptions } from "../../common/model/LaserModel.js";
 export class OneAtomModel extends LaserModel {
-  public constructor() {
-    super(false);
+  public constructor(options?: LaserModelOptions) {
+    super(false, undefined, options);
   }
 }

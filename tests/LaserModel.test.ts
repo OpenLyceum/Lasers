@@ -125,3 +125,20 @@ describe("PhET source scenarios", () => {
     m.dispose();
   });
 });
+
+describe("Startup presets (?mirrors, ?lowerTransitionView, ?stimulationProbability)", () => {
+  it("starts on, and resets to, the requested mirrors, wave view and stimulation probability", () => {
+    const m = new LaserModel(true, undefined, { mirrors: true, waveView: true, stimulation: 0.9 });
+    expect(m.mirrorsProperty.value).toBe(true);
+    expect(m.waveProperty.value).toBe(true);
+    expect(m.stimulationProperty.value).toBe(0.9);
+    m.mirrorsProperty.value = false;
+    m.waveProperty.value = false;
+    m.stimulationProperty.value = RATES.STIMULATION_DEFAULT;
+    m.reset();
+    expect(m.mirrorsProperty.value).toBe(true);
+    expect(m.waveProperty.value).toBe(true);
+    expect(m.stimulationProperty.value).toBe(0.9);
+    m.dispose();
+  });
+});

@@ -25,12 +25,22 @@ export type Photon = {
   lastAtom: Atom | null;
 };
 
+/** Startup values that a sharing link can preset; reset() returns to them. */
+export type LaserModelOptions = {
+  /** Whether the cavity mirrors start on. */
+  mirrors?: boolean | undefined;
+  /** Whether the lower transition starts in wave view rather than as photons. */
+  waveView?: boolean | undefined;
+  /** Initial stimulated-emission probability, within RATES.STIMULATION_RANGE. */
+  stimulation?: number | undefined;
+};
+
 export class LaserModel implements TModel {
   public readonly multiple: boolean;
   private readonly seed: number;
   public readonly playingProperty = new BooleanProperty(true);
   public readonly threeLevelsProperty: BooleanProperty;
-  public readonly mirrorsProperty = new BooleanProperty(false);
+  public readonly mirrorsProperty: BooleanProperty;
   public readonly reflectivityProperty = new NumberProperty(R.REFLECTIVITY_DEFAULT, {
     range: R.REFLECTIVITY_RANGE,
   });
@@ -49,11 +59,9 @@ export class LaserModel implements TModel {
   public readonly speedProperty = new NumberProperty(R.SPEED_DEFAULT, { range: R.SPEED_RANGE });
   public readonly showUpperProperty = new BooleanProperty(false);
   public readonly beamProperty: BooleanProperty;
-  public readonly waveProperty = new BooleanProperty(false);
+  public readonly waveProperty: BooleanProperty;
   public readonly allStimulatedProperty = new BooleanProperty(true);
-  public readonly stimulationProperty = new NumberProperty(R.STIMULATION_DEFAULT, {
-    range: R.STIMULATION_RANGE,
-  });
+  public readonly stimulationProperty: NumberProperty;
   public readonly groundPopulationProperty = new NumberProperty(0);
   public readonly middlePopulationProperty = new NumberProperty(0);
   public readonly highPopulationProperty = new NumberProperty(0);
@@ -70,10 +78,15 @@ export class LaserModel implements TModel {
   private outputTime = 0;
   private readonly levelListener: () => void;
 
-  public constructor(multiple: boolean, seed: number = C.RNG_SEED) {
+  public constructor(multiple: boolean, seed: number = C.RNG_SEED, options: LaserModelOptions = {}) {
     this.multiple = multiple;
     this.seed = seed;
     this.rng = seed;
+    this.mirrorsProperty = new BooleanProperty(options.mirrors ?? false);
+    this.waveProperty = new BooleanProperty(options.waveView ?? false);
+    this.stimulationProperty = new NumberProperty(options.stimulation ?? R.STIMULATION_DEFAULT, {
+      range: R.STIMULATION_RANGE,
+    });
     this.threeLevelsProperty = new BooleanProperty(multiple);
     this.beamProperty = new BooleanProperty(multiple);
     this.pumpRateProperty = new NumberProperty(R.PUMP_DEFAULT, {

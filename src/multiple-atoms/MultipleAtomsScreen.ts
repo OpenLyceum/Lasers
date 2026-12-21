@@ -15,6 +15,7 @@ import { Screen } from "scenerystack/sim";
 import type { Tandem } from "scenerystack/tandem";
 import { createMultipleAtomsIcon } from "../common/LasersScreenIcons.js";
 import LasersColors from "../LasersColors.js";
+import lasersQueryParameters from "../preferences/lasersQueryParameters.js";
 import { MultipleAtomsModel } from "./model/MultipleAtomsModel.js";
 import { MultipleAtomsKeyboardHelpContent } from "./view/MultipleAtomsKeyboardHelpContent.js";
 import { MultipleAtomsScreenView } from "./view/MultipleAtomsScreenView.js";
@@ -26,7 +27,12 @@ export class MultipleAtomsScreen extends Screen<MultipleAtomsModel, MultipleAtom
   public constructor(options: MultipleAtomsScreenOptions) {
     super(
       // Model factory — called once when the screen is first shown
-      () => new MultipleAtomsModel(),
+      () =>
+        new MultipleAtomsModel({
+          mirrors: lasersQueryParameters.mirrors,
+          waveView: lasersQueryParameters.lowerTransitionView === "wave",
+          stimulation: lasersQueryParameters.stimulationProbability,
+        }),
       // View factory — receives the model instance
       (model) =>
         new MultipleAtomsScreenView(model, {

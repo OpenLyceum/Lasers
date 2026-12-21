@@ -21,6 +21,7 @@ SceneryStack port of PhET legacy Java Lasers (SVN r75234). Two independent scree
 | `src/multiple-atoms/MultipleAtomsScreen.ts` | Multiple Atoms screen wrapper |
 | `src/multiple-atoms/model/MultipleAtomsModel.ts` | 30 moving atoms; three levels; pump beam; no seed control at start |
 | `src/i18n/StringManager.ts` | Localized strings (en/es/fr) |
+| `src/preferences/lasersQueryParameters.ts` | Startup presets `mirrors`, `lowerTransitionView`, `stimulationProbability` → `LaserModelOptions` (see `doc/implementation-notes.md`) |
 | `doc/upstream.md` | Upstream feature inventory and numerical differences |
 | `doc/licenses/` | Retained upstream license text |
 
