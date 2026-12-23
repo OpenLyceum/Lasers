@@ -11,7 +11,7 @@ import { StringManager } from "../../i18n/StringManager.js";
 import Colors from "../../LasersColors.js";
 import { CONTROLS, FONTS, RATES, VIEW } from "../../LasersConstants.js";
 import type { LaserModel } from "../model/LaserModel.js";
-import type { LaserControlHelpers } from "./createLaserControlHelpers.js";
+import { createLaserControlHelpers, type LaserControlHelpers } from "./createLaserControlHelpers.js";
 import { EnergyDiagramNode } from "./EnergyDiagramNode.js";
 
 export type LaserSidebar = {
@@ -22,7 +22,7 @@ export type LaserSidebar = {
 export function createLaserSidebar(model: LaserModel, helpers: LaserControlHelpers, traversal: Node[]): LaserSidebar {
   const s = StringManager.getInstance().getLabStrings();
   const a11yControls = StringManager.getInstance().getSharedA11yStrings().controls;
-  const { text, slider, check, button, radios, group } = helpers;
+  const { text, check, button, radios, group } = helpers;
 
   const energyDiagram = new EnergyDiagramNode(model, traversal);
   const levelGroup = group(
@@ -76,13 +76,17 @@ export function createLaserSidebar(model: LaserModel, helpers: LaserControlHelpe
     }),
     VIEW.CHART_WIDTH,
   );
+  // The dialog is modal, so its controls must stay out of the screen view's traversal order.
+  const dialogTraversal: Node[] = [];
+  const dialogHelpers = createLaserControlHelpers(dialogTraversal);
   const advancedDialog = new Dialog(
     new VBox({
       align: "left",
       spacing: CONTROLS.ADVANCED_SPACING,
+      pdomOrder: dialogTraversal,
       children: [
-        check(s.allStimulatedStringProperty, model.allStimulatedProperty),
-        slider(
+        dialogHelpers.check(s.allStimulatedStringProperty, model.allStimulatedProperty),
+        dialogHelpers.slider(
           s.stimulationStringProperty,
           model.stimulationProperty,
           RATES.STIMULATION_RANGE.min,
