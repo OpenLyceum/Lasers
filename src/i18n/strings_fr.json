@@ -56,7 +56,7 @@
       "screenSummary": {
         "playArea": "Trente atomes en mouvement dans une cavité optique munie de miroirs absorbent la lumière de pompage pour créer une inversion de population et une émission stimulée, à côté d’un diagramme de niveaux et d’un wattmètre.",
         "controlArea": "Utilisez les curseurs pour régler le pompage optique, la réflectivité du miroir, les niveaux d’énergie et les durées de vie. Activez les miroirs et les options d’affichage, ou mettez en pause, avancez d’un pas et réinitialisez le laser.",
-        "interactionHint": "Accordez la longueur d’onde de pompe à la transition supérieure, gardez une longue durée de vie intermédiaire et réglez la réflectivité du miroir pour entretenir l’effet laser."
+        "interactionHint": "Accordez la longueur d’onde de pompe à la transition supérieure, augmentez le pompage, gardez une longue durée de vie au niveau intermédiaire, raccourcissez celle du niveau supérieur et activez les miroirs avec une réflectivité élevée pour entretenir l’effet laser."
       },
       "currentDetails": "Population fondamentale {{ground}} ; intermédiaire {{middle}} ; supérieure {{upper}} ; photons horizontaux {{photons}}."
     },

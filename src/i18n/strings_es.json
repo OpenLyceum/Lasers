@@ -56,7 +56,7 @@
       "screenSummary": {
         "playArea": "Treinta átomos en movimiento dentro de una cavidad óptica con espejos absorben luz de bombeo y generan inversión de población y emisión estimulada, junto a un diagrama de niveles y un medidor de potencia.",
         "controlArea": "Usa los deslizadores para ajustar el bombeo óptico, la reflectividad del espejo, los niveles de energía y las vidas medias. Activa los espejos y las opciones de vista, o pausa, avanza un paso y reinicia el láser.",
-        "interactionHint": "Ajusta la longitud de onda de bombeo a la transición superior, mantén una vida intermedia larga y regula la reflectividad del espejo para sostener la emisión láser."
+        "interactionHint": "Ajusta la longitud de onda de bombeo a la transición superior, sube la intensidad de bombeo, mantén una vida media larga en el nivel intermedio, acorta la del nivel superior y activa los espejos con alta reflectividad para sostener la emisión láser."
       },
       "currentDetails": "Población fundamental {{ground}}; intermedia {{middle}}; superior {{upper}}; fotones horizontales {{photons}}."
     },

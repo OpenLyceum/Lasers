@@ -56,7 +56,7 @@
       "screenSummary": {
         "playArea": "Thirty moving atoms in an optical cavity with mirrors absorb pump light and build population inversion and stimulated emission, shown beside an energy-level diagram and power meter.",
         "controlArea": "Use sliders to adjust optical pumping, mirror reflectivity, energy levels, and lifetimes. Toggle mirrors and display options, or pause, step, and reset the laser.",
-        "interactionHint": "Match the pump wavelength to the upper transition, keep a long middle-level lifetime, and adjust mirror reflectivity to sustain lasing."
+        "interactionHint": "Match the pump wavelength to the upper transition, turn up the pump, keep a long middle-level lifetime, shorten the upper-level lifetime, and use enabled mirrors with high reflectivity to sustain lasing."
       },
       "currentDetails": "Ground population {{ground}}; middle population {{middle}}; upper population {{upper}}; horizontal photons {{photons}}."
     },
