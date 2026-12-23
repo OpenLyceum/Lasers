@@ -9,6 +9,13 @@ import { ENERGY_DIAGRAM as D, ENERGY, FONTS, VIEW } from "../../LasersConstants.
 import { LASERS_SLIDER_OPTIONS } from "../LasersControlOptions.js";
 import type { LaserModel } from "../model/LaserModel.js";
 
+/**
+ * Offset (px, positive down) that keeps a level's label at least minSpacing from the other level's.
+ * The two labels move apart equally, the upper level's upward.
+ */
+const labelOffset = (levelGap: number, minSpacing: number, isUpper: boolean): number =>
+  (Math.max(0, minSpacing - levelGap) / 2) * (isUpper ? -1 : 1);
+
 /** Standard vertical SceneryStack sliders with energy-line thumbs: pointer and keyboard share one Property. */
 export class EnergyDiagramNode extends Node {
   private readonly populations = [new Path(null), new Path(null), new Path(null)];
@@ -78,18 +85,34 @@ export class EnergyDiagramNode extends Node {
         }
         band.fill = gradient;
       });
-      const line = new Node({
-        // Keep the slider's geometry fixed while the visible uncertainty band changes width.
-        localBounds: new Bounds2(D.LINE_START, -D.BAND_HALF_HEIGHT, D.BADGE_X + D.BADGE_RADIUS, D.BAND_HALF_HEIGHT),
+      const badge = new Node({
         children: [
-          band,
           new Circle(D.BADGE_RADIUS, { x: D.BADGE_X, fill: color }),
           text(`${index + 1}`, FONTS.LABEL).mutate({
             centerX: D.BADGE_X,
             centerY: 0,
             fill: Colors.levelLabelColorProperty,
           }),
-          text("↕", FONTS.ENERGY_HANDLE).mutate({ centerX: D.LINE_END - D.HANDLE_INSET, centerY: 0 }),
+        ],
+        pickable: false,
+      });
+      band.pickable = false;
+      const line = new Node({
+        // Keep the slider's geometry fixed while the visible uncertainty band changes width.
+        localBounds: new Bounds2(
+          D.LINE_START,
+          -D.POINTER_HALF_HEIGHT,
+          D.BADGE_X + D.BADGE_RADIUS,
+          D.POINTER_HALF_HEIGHT,
+        ),
+        children: [
+          band,
+          badge,
+          text("↕", FONTS.ENERGY_HANDLE).mutate({
+            centerX: D.LINE_END - D.HANDLE_INSET,
+            centerY: 0,
+            pickable: false,
+          }),
         ],
       });
       line.rotation = Math.PI / 2;
@@ -131,12 +154,27 @@ export class EnergyDiagramNode extends Node {
       });
       this.addChild(row);
       traversal.push(life);
-      property.link((v) => {
-        energyLabel.right = D.ENERGY_LABEL_RIGHT;
-        energyLabel.centerY = VIEW.GROUND_Y - v * VIEW.LEVEL_SCALE;
-        row.left = D.LIFETIME_ROW_LEFT;
-        row.centerY = VIEW.GROUND_Y - v * VIEW.LEVEL_SCALE;
-      });
+      Multilink.multilink(
+        [m.middleEnergyProperty, m.highEnergyProperty, m.threeLevelsProperty],
+        (middle, high, three) => {
+          const y = VIEW.GROUND_Y - property.value * VIEW.LEVEL_SCALE;
+          const gap = three ? (high - middle) * VIEW.LEVEL_SCALE : Number.POSITIVE_INFINITY;
+          const isUpper = index === 1;
+          energyLabel.right = D.ENERGY_LABEL_RIGHT;
+          energyLabel.centerY = y + labelOffset(gap, D.ENERGY_LABEL_MIN_SPACING, isUpper);
+          row.left = D.LIFETIME_ROW_LEFT;
+          row.centerY = y + labelOffset(gap, D.LIFETIME_ROW_MIN_SPACING, isUpper);
+          badge.y = labelOffset(gap, D.BADGE_MIN_SPACING, isUpper);
+          // Split the space between close levels so that a press always moves the nearer one.
+          const inner = Math.min(D.POINTER_HALF_HEIGHT, gap / 2);
+          line.mouseArea = line.touchArea = new Bounds2(
+            D.LINE_START,
+            isUpper ? -D.POINTER_HALF_HEIGHT : -inner,
+            D.BADGE_X + D.BADGE_RADIUS,
+            isUpper ? inner : D.POINTER_HALF_HEIGHT,
+          );
+        },
+      );
       if (index === 1) {
         m.threeLevelsProperty.link((three) => {
           slider.visible = row.visible = energyLabel.visible = three;

@@ -236,8 +236,10 @@ export const VIEW = {
   PUMP_LAMP_SPAN_INSET: 40,
   SEED_LAMP_SCALE: 0.65,
   SEED_LAMP_LEFT: 16,
-  SPECTRUM_SCALE: 0.72,
-  LAMP_SLIDER_WIDTH: 130,
+  SPECTRUM_SCALE: 0.7,
+  LAMP_SLIDER_WIDTH: 124,
+  /** Leaves room for a three-digit readout beside the label. */
+  LAMP_LABEL_MAX_WIDTH: 106,
   PUMP_PANEL_TOP: 18,
   SEED_PANEL_LEFT: 24,
   SEED_PANEL_TOP: 366,
@@ -268,6 +270,9 @@ export const BEAM_VIEW = {
   TOP: 110,
   BOTTOM: 540,
   FLARE: 65,
+  /** One Atom beam: about the width of the atom, with the lamp's ±0.015 rad spread. */
+  SINGLE_HALF_WIDTH: 14,
+  SINGLE_FLARE: 6,
   MAX_OPACITY: 0.27,
   OPACITY_RATE_DIVISOR: 400,
   MIRROR_MIN_OPACITY: 0.4,
@@ -338,6 +343,12 @@ export const ENERGY_DIAGRAM = {
   BADGE_X: 234,
   BADGE_RADIUS: 10,
   ENERGY_LABEL_RIGHT: 84,
+  /** Minimum centre-to-centre spacing when the middle and upper levels are close. */
+  ENERGY_LABEL_MIN_SPACING: 13,
+  BADGE_MIN_SPACING: 22,
+  LIFETIME_ROW_MIN_SPACING: 36,
+  /** Half-height of a level's pointer area, which includes its displaced badge. */
+  POINTER_HALF_HEIGHT: 20,
   POPULATION_START: 98,
   POPULATION_SPACING: 5.5,
   BAND_HALF_HEIGHT: 16,
