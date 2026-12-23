@@ -61,13 +61,16 @@ positions are apparatus units, not metres.
 - **Ground recovery.** After reaching the ground level an atom ignores photons for 0.2 s of
   simulation time, so the ground state is not refilled instantly.
 - **Mirrors.** With mirrors on, the left mirror reflects every photon. The right mirror reflects
-  with probability (R/100)², because the Java model sampled reflectivity twice; transmitted photons
-  are counted as output. A reflected photon within 3° of the axis is made exactly horizontal.
+  with probability (R/100)², because the Java model sampled reflectivity twice; transmitted near-axis
+  photons on the middle→ground transition are counted as output. A photon emitted beside a mirror is
+  reflected or transmitted by it like any other. A reflected photon within 3° of the axis is made exactly horizontal.
 - **Internal photons and overload.** The power meter's internal bar counts photons inside the
   cavity that travel within 3° of the axis and match the middle→ground transition. Above 300 such
   photons the laser "explodes" and the simulation stops until reset.
 - **Output power** is the number of photons transmitted by the right mirror per second, averaged
-  over 1 s windows, not a calibrated wattage.
+  over 1 s windows, not a calibrated wattage. Only photons that the internal meter would count
+  (within 3° of the axis, middle→ground transition) are included, so pump light and off-axis
+  fluorescence give no output.
 
 Population gauges count atoms on the ground, middle and upper levels at every step.
 
@@ -79,7 +82,8 @@ Population gauges count atoms on the ground, middle and upper levels at every st
   τ), not a calibrated uncertainty in eV, and does not change the resonance window.
 - The cavity is two plane mirrors with the double reflectivity sampling and near-axis collimation
   of the upstream model, not an electromagnetic mode calculation. The "wave" view is a schematic
-  whose amplitude grows as the square root of the internal photon count.
+  whose amplitude grows as the square root of the internal photon count; beyond the right mirror it
+  is scaled by √(1 − (R/100)²), the square root of the transmitted fraction. It runs on model time.
 - Photon colours follow wavelength; ultraviolet and infrared use symbolic colours. Atom colour
   encodes level.
 

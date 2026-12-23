@@ -25,6 +25,7 @@ export type LaserControlHelpers = {
     step?: number,
     width?: number,
     accessibleHelpText?: TReadOnlyProperty<string>,
+    labelMaxWidth?: number,
   ) => Node;
   readonly check: (
     label: TReadOnlyProperty<string>,
@@ -45,6 +46,7 @@ export type LaserControlHelpers = {
   readonly group: (title: TReadOnlyProperty<string>, content: Node, minWidth?: number) => Node;
 };
 
+/** Every control created is appended to `traversal`, the PDOM order of the content that will hold it. */
 export function createLaserControlHelpers(traversal: Node[]): LaserControlHelpers {
   const text = (label: string | TReadOnlyProperty<string>, size: number = FONTS.CONTROL) =>
     new Text(label, { font: `${size}px sans-serif`, fill: Colors.textColorProperty });
@@ -56,6 +58,7 @@ export function createLaserControlHelpers(traversal: Node[]): LaserControlHelper
     step = 1,
     width: number = CONTROLS.DEFAULT_SLIDER_WIDTH,
     accessibleHelpText?: TReadOnlyProperty<string>,
+    labelMaxWidth?: number,
   ) => {
     const control = new HSlider(property, new Range(min, max), {
       ...LASERS_SLIDER_OPTIONS,
@@ -73,7 +76,7 @@ export function createLaserControlHelpers(traversal: Node[]): LaserControlHelper
         new HBox({
           spacing: CONTROLS.SLIDER_READOUT_SPACING,
           children: [
-            text(label, FONTS.SMALL),
+            text(label, FONTS.SMALL).mutate({ maxWidth: labelMaxWidth ?? null }),
             text(
               new DerivedProperty(
                 [property],

@@ -12,25 +12,30 @@ import { Color, type Node, Path } from "scenerystack/scenery";
 import { VisibleColor } from "scenerystack/scenery-phet";
 import Colors from "../../LasersColors.js";
 import { PHOTON_VIEW, PHYSICS, VIEW, WAVE_VIEW, WAVELENGTH } from "../../LasersConstants.js";
-import type { LaserModel } from "../model/LaserModel.js";
+import type { LaserModel, Photon } from "../model/LaserModel.js";
 
 export class PhotonWaveRenderer {
   private readonly scene: Node;
   private readonly spectralPaths = new Map<number, Path>();
   private readonly wave = new Path(null, { lineWidth: WAVE_VIEW.LINE_WIDTH });
-  private time = 0;
 
   public constructor(scene: Node) {
     this.scene = scene;
     this.scene.addChild(this.wave);
   }
 
-  public resetTime(): void {
-    this.time = 0;
-  }
-
-  public advanceTime(dt: number): void {
-    this.time += dt;
+  /**
+   * Beam view replaces pump-lamp photons and Wave view replaces lower-transition atom emissions;
+   * seed photons always show.
+   */
+  public static isPhotonVisible(p: Photon, model: LaserModel): boolean {
+    if (p.source === "pump") {
+      return !model.beamProperty.value;
+    }
+    if (p.source === "seed") {
+      return true;
+    }
+    return p.upper ? model.showUpperProperty.value : !model.waveProperty.value;
   }
 
   public photonColor(wavelength: number) {
@@ -55,14 +60,7 @@ export class PhotonWaveRenderer {
   private renderPhotons(model: LaserModel): void {
     const spectra = new Map<number, Shape>();
     for (const p of model.photons) {
-      if (p.upper && !model.showUpperProperty.value) {
-        continue;
-      }
-      const pumping = Math.abs(p.vy) > Math.abs(p.vx);
-      if (pumping && model.beamProperty.value) {
-        continue;
-      }
-      if (!(pumping || p.upper) && model.waveProperty.value) {
+      if (!PhotonWaveRenderer.isPhotonVisible(p, model)) {
         continue;
       }
       const wavelength = roundSymmetric(
@@ -119,10 +117,7 @@ export class PhotonWaveRenderer {
         Math.sqrt(model.horizontalPhotonsProperty.value) * WAVE_VIEW.AMPLITUDE_FACTOR,
       );
       for (let x = VIEW.CAVITY_X; x < WAVE_VIEW.END_X; x += WAVE_VIEW.STEP_X) {
-        const outside =
-          x > VIEW.CAVITY_X + VIEW.CAVITY_WIDTH
-            ? Math.sqrt(1 - (model.mirrorsProperty.value ? model.reflectivityProperty.value / 100 : 0))
-            : 1;
+        const outside = x > VIEW.CAVITY_X + VIEW.CAVITY_WIDTH ? Math.sqrt(1 - model.rightReflectionProbability) : 1;
         const y =
           VIEW.CAVITY_Y +
           VIEW.CAVITY_HEIGHT / 2 +
@@ -130,7 +125,7 @@ export class PhotonWaveRenderer {
             outside *
             Math.sin(
               ((x - VIEW.CAVITY_X) / (PHYSICS.HC / model.middleEnergyProperty.value)) * WAVE_VIEW.SPATIAL_SCALE -
-                this.time * WAVE_VIEW.TIME_SCALE,
+                model.time * WAVE_VIEW.TIME_SCALE,
             );
         if (x === VIEW.CAVITY_X) {
           wave.moveTo(x, y);

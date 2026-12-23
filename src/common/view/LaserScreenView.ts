@@ -97,12 +97,16 @@ export class LaserScreenView extends ScreenView {
         }),
       );
     }
+    // Eight lamps light the whole cavity; the single lamp sends a narrow beam at the one atom.
+    const beamCenterX = cx + cw / 2;
+    const beamHalfWidth = model.multiple ? cw / 2 : BEAM_VIEW.SINGLE_HALF_WIDTH;
+    const beamFlare = model.multiple ? BEAM_VIEW.FLARE : BEAM_VIEW.SINGLE_FLARE;
     this.beam = new Path(
       new Shape()
-        .moveTo(cx, BEAM_VIEW.TOP)
-        .lineTo(cx + cw, BEAM_VIEW.TOP)
-        .lineTo(cx + cw + BEAM_VIEW.FLARE, BEAM_VIEW.BOTTOM)
-        .lineTo(cx - BEAM_VIEW.FLARE, BEAM_VIEW.BOTTOM)
+        .moveTo(beamCenterX - beamHalfWidth, BEAM_VIEW.TOP)
+        .lineTo(beamCenterX + beamHalfWidth, BEAM_VIEW.TOP)
+        .lineTo(beamCenterX + beamHalfWidth + beamFlare, BEAM_VIEW.BOTTOM)
+        .lineTo(beamCenterX - beamHalfWidth - beamFlare, BEAM_VIEW.BOTTOM)
         .close(),
       { fill: Colors.pumpColorProperty, opacity: 0 },
     );
@@ -164,6 +168,7 @@ export class LaserScreenView extends ScreenView {
         1,
         VIEW.LAMP_SLIDER_WIDTH,
         pump ? a11yControls.pumpRateHelpTextStringProperty : a11yControls.seedRateHelpTextStringProperty,
+        VIEW.LAMP_LABEL_MAX_WIDTH,
       );
       return group(
         s.lampStringProperty,
@@ -171,8 +176,11 @@ export class LaserScreenView extends ScreenView {
       );
     };
     const pumpPanel = lampControl(true);
-    pumpPanel.right = VIEW.SIDEBAR_X - VIEW.MARGIN;
-    pumpPanel.top = VIEW.PUMP_PANEL_TOP;
+    // Readout digits and translations resize the panel; keep it clear of the sidebar.
+    pumpPanel.localBoundsProperty.link(() => {
+      pumpPanel.right = VIEW.SIDEBAR_X - VIEW.MARGIN;
+      pumpPanel.top = VIEW.PUMP_PANEL_TOP;
+    });
     this.addChild(pumpPanel);
     const seedPanel = lampControl(false);
     seedPanel.left = VIEW.SEED_PANEL_LEFT;
@@ -281,7 +289,6 @@ export class LaserScreenView extends ScreenView {
       listener: () => {
         this.interruptSubtreeInput();
         model.reset();
-        this.photons.resetTime();
         this.render();
       },
     });
@@ -354,10 +361,7 @@ export class LaserScreenView extends ScreenView {
     this.photons.render(m);
   }
 
-  public override step(dt: number): void {
-    if (this.model.playingProperty.value) {
-      this.photons.advanceTime(dt);
-    }
+  public override step(): void {
     this.render();
   }
 }

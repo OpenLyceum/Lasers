@@ -58,10 +58,17 @@ Example: `?screens=2&mirrors=true&stimulationProbability=0.6`.
   step and reset deterministic. Ground-state recovery (`0.2 s` simulation cooldown) runs on model
   time rather than the Java original's wall-clock timer thread.
 - **View never advances physics.** `LaserArtwork` and `PhotonWaveRenderer` read particle arrays
-  and aggregate Properties only, batching photon paths by wavelength for canvas/SVG drawing.
+  and aggregate Properties only, batching photon paths by wavelength for canvas/SVG drawing. The
+  wave runs on `LaserModel.time`, so it follows Step, simulation rate, pause and overload.
+- **Photons record their source.** `Photon.source` (`pump`, `seed`, `atom`) decides what Beam and
+  Wave views hide, so steep atom emissions are never mistaken for pump light.
+- **Dialog controls have their own traversal list.** `createLaserControlHelpers` appends each control
+  to the list it is given; the Advanced options dialog uses a separate one, because controls in the
+  screen's `pdomOrder` are unreachable while a modal dialog is open.
 - **Non-overlapping energy sliders.** Middle (`0.5–2.5 eV`) and upper (`2.6–3.4 eV`) `VSlider`
-  ranges in `EnergyDiagramNode` are disjoint by construction so level ordering cannot invert;
-  advanced stimulation rules (adjacent-level vs any-lower-level) live in an options dialog.
+  ranges in `EnergyDiagramNode` are disjoint by construction so level ordering cannot invert.
+  Close levels spread their readouts, badges and lifetime rows apart and split their pointer areas.
+  Advanced stimulation rules (adjacent-level vs any-lower-level) live in an options dialog.
 - **Live SVG apparatus, reference-only legacy rasters.** Default profile uses a dark apparatus
   field and Projector Mode inverts to a white field with contrast-adjusted wavelength hues.
   Upstream raster sprites in `assets/phet/` are kept only as visual reference; the live cavity is
@@ -80,9 +87,10 @@ Example: `?screens=2&mirrors=true&stimulationProbability=0.6`.
 
 - `tests/LaserModel.test.ts` — deterministic model scenarios: absorption within `±0.05 eV`,
   stimulated emission direction and cascade rules, spontaneous lifetime sampling, `(R/100)²`
-  output-mirror reflection, lasing (`40`) and overload (`300`) thresholds, pause/step determinism,
-  reset, and the query-parameter startup presets surviving reset.
+  output-mirror reflection, emission beside a mirror, output filtering, lasing (`40`) and overload
+  (`300`) thresholds, photon visibility by source, pause/step determinism, reset, and the query-parameter startup presets surviving reset.
 - `tests/memory-leak.test.ts` — WeakRef/GC disposal checks on `LaserModel` (single and multiple),
   `OneAtomModel`, `MultipleAtomsModel` and `LasersScreenSummaryContent`.
 - `tests/browser/lasers.spec.ts` (`npm run test:browser`) — Playwright keyboard-driven checks on
-  both screens, the HeNe photograph dialog and narrow-viewport layout.
+  both screens, the HeNe photograph and Advanced options dialogs, close energy levels, the French
+  pump panel, the wave clock and narrow-viewport layout.

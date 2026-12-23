@@ -15,12 +15,15 @@ import {
 } from "../../LasersConstants.js";
 
 export type Atom = { x: number; y: number; vx: number; vy: number; level: number; remaining: number; cooldown: number };
+/** Where a photon came from; display filters depend on this rather than on its direction. */
+export type PhotonSource = "pump" | "seed" | "atom";
 export type Photon = {
   x: number;
   y: number;
   vx: number;
   vy: number;
   wavelength: number;
+  source: PhotonSource;
   upper: boolean;
   lastAtom: Atom | null;
 };
@@ -70,6 +73,8 @@ export class LaserModel implements TModel {
   public readonly explodedProperty = new BooleanProperty(false);
   public atoms: Atom[] = [];
   public photons: Photon[] = [];
+  /** Model time (s) advanced since construction or the last reset. */
+  public time = 0;
   private rng: number;
   private accumulator = 0;
   private pumpAccumulator = 0;
@@ -106,6 +111,14 @@ export class LaserModel implements TModel {
     return level === 0 ? 0 : level === 1 ? this.middleEnergyProperty.value : this.highEnergyProperty.value;
   }
 
+  /**
+   * Fraction of photons that the right mirror reflects. The legacy collision expert calls the
+   * stochastic reflection strategy twice, so the control's value applies twice.
+   */
+  public get rightReflectionProbability(): number {
+    return this.mirrorsProperty.value ? (this.reflectivityProperty.value / 100) ** 2 : 0;
+  }
+
   private clearParticles(): void {
     this.photons = [];
     this.atoms = Array.from({ length: this.multiple ? A.ATOM_COUNT_MULTIPLE : A.ATOM_COUNT_SINGLE }, () => ({
@@ -135,13 +148,21 @@ export class LaserModel implements TModel {
     atom.cooldown = level === 0 ? C.GROUND_COOLDOWN : 0;
   }
 
-  public addPhoton(x: number, y: number, angle: number, wavelength: number, upper = false): Photon {
-    const photon = {
+  public addPhoton(
+    x: number,
+    y: number,
+    angle: number,
+    wavelength: number,
+    source: PhotonSource,
+    upper = false,
+  ): Photon {
+    const photon: Photon = {
       x,
       y,
       vx: C.PHOTON_SPEED * Math.cos(angle),
       vy: C.PHOTON_SPEED * Math.sin(angle),
       wavelength,
+      source,
       upper,
       lastAtom: null,
     };
@@ -178,9 +199,13 @@ export class LaserModel implements TModel {
         atom.y + Math.sin(angle) * A.STIMULATED_OFFSET + A.STIMULATED_Y_NUDGE,
         angle,
         photon.wavelength,
+        "atom",
         atom.level === 2,
       );
       emitted.lastAtom = atom;
+      // The launch point can lie beyond a mirror, so the path from the atom counts as a crossing.
+      // The incoming photon gets the same check in advancePhotons.
+      this.reflectPhoton(emitted, atom.x, atom.y + A.STIMULATED_Y_NUDGE);
       photon.x = atom.x + Math.cos(angle) * A.STIMULATED_OFFSET;
       photon.y = atom.y + Math.sin(angle) * A.STIMULATED_OFFSET;
       // Upstream AtomicState deliberately goes to ground even for an upper transition.
@@ -216,6 +241,7 @@ export class LaserModel implements TModel {
   }
 
   private tick(dt: number): void {
+    this.time += dt;
     this.emitLamps(dt);
     this.advanceAtoms(dt);
     this.advancePhotons(dt);
@@ -242,6 +268,7 @@ export class LaserModel implements TModel {
         Math.PI / 2 +
           (this.random() - 0.5) * (this.multiple ? A.PUMP_ANGLE_SPREAD_MULTIPLE : A.PUMP_ANGLE_SPREAD_SINGLE),
         this.pumpWavelengthProperty.value,
+        "pump",
       );
     }
     while (this.seedAccumulator >= 1) {
@@ -251,6 +278,7 @@ export class LaserModel implements TModel {
         A.SEED_Y,
         (this.random() - 0.5) * A.SEED_ANGLE_SPREAD,
         this.seedWavelengthProperty.value,
+        "seed",
       );
     }
   }
@@ -274,13 +302,17 @@ export class LaserModel implements TModel {
           const level = atom.level;
           const angle =
             this.random() < A.COLLINEAR_PROBABILITY ? (this.random() < 0.5 ? 0 : Math.PI) : this.random() * Math.PI * 2;
-          this.addPhoton(
+          const emitted = this.addPhoton(
             atom.x + A.SPONTANEOUS_OFFSET * Math.cos(angle),
             atom.y + A.SPONTANEOUS_OFFSET * Math.sin(angle),
             angle,
             C.HC / (this.energy(level) - this.energy(level - 1)),
+            "atom",
             level === 2,
           );
+          // A photon folded back by a nearby mirror must not be reabsorbed by its own atom at once.
+          emitted.lastAtom = atom;
+          this.reflectPhoton(emitted, atom.x, atom.y);
           this.transition(atom, level - 1);
         }
       }
@@ -293,12 +325,13 @@ export class LaserModel implements TModel {
     this.photons = [];
     for (const p of current) {
       const oldX = p.x;
+      const oldY = p.y;
       p.x += p.vx * dt;
       p.y += p.vy * dt;
       if (this.collideWithAtoms(p)) {
         continue;
       }
-      this.reflectPhoton(p, oldX);
+      this.reflectPhoton(p, oldX, oldY);
       if (p.x > A.CULL_MIN_X && p.x < A.CULL_MAX_X && p.y > A.CULL_MIN_Y && p.y < A.CULL_MAX_Y) {
         survivors.push(p);
       }
@@ -325,20 +358,34 @@ export class LaserModel implements TModel {
     return false;
   }
 
-  private reflectPhoton(p: Photon, oldX: number): void {
-    if (p.y >= 0 && p.y <= A.HEIGHT && this.mirrorsProperty.value) {
-      const left = oldX >= 0 && p.x < 0;
-      const right = oldX <= A.WIDTH && p.x > A.WIDTH;
-      // Legacy collision expert calls the stochastic reflection strategy twice.
-      if (left || (right && this.random() < (this.reflectivityProperty.value / 100) ** 2)) {
-        p.x = left ? -p.x : A.MIRROR_FOLD - p.x;
-        p.vx *= -1;
-        if (Math.abs(p.vy / p.vx) < Math.tan(A.AXIS_ANGLE)) {
-          p.vy = 0;
-        }
-      } else if (right) {
-        this.outputCount++;
+  /** Whether a photon belongs to the laser beam: near-axis and on the middle → ground transition. */
+  private isLaserPhoton(p: Photon): boolean {
+    return (
+      Math.abs(p.vy) < C.PHOTON_SPEED * Math.sin(A.AXIS_ANGLE) &&
+      Math.abs(C.HC / p.wavelength - this.middleEnergyProperty.value) <= C.TOLERANCE
+    );
+  }
+
+  /** Reflects or transmits a photon whose path from (oldX, oldY) to its position crosses a mirror. */
+  private reflectPhoton(p: Photon, oldX: number, oldY: number): void {
+    const left = oldX >= 0 && p.x < 0;
+    const right = oldX <= A.WIDTH && p.x > A.WIDTH;
+    if (!(this.mirrorsProperty.value && (left || right))) {
+      return;
+    }
+    const mirrorX = left ? 0 : A.WIDTH;
+    const crossingY = oldY + ((p.y - oldY) * (mirrorX - oldX)) / (p.x - oldX);
+    if (crossingY < 0 || crossingY > A.HEIGHT) {
+      return;
+    }
+    if (left || this.random() < this.rightReflectionProbability) {
+      p.x = left ? -p.x : A.MIRROR_FOLD - p.x;
+      p.vx *= -1;
+      if (Math.abs(p.vy / p.vx) < Math.tan(A.AXIS_ANGLE)) {
+        p.vy = 0;
       }
+    } else if (this.isLaserPhoton(p)) {
+      this.outputCount++;
     }
   }
 
@@ -347,13 +394,7 @@ export class LaserModel implements TModel {
     this.middlePopulationProperty.value = this.atoms.filter((a) => a.level === 1).length;
     this.highPopulationProperty.value = this.atoms.filter((a) => a.level === 2).length;
     this.horizontalPhotonsProperty.value = this.photons.filter(
-      (p) =>
-        p.x >= 0 &&
-        p.x <= A.WIDTH &&
-        p.y >= 0 &&
-        p.y <= A.HEIGHT &&
-        Math.abs(p.vy) < C.PHOTON_SPEED * Math.sin(A.AXIS_ANGLE) &&
-        Math.abs(C.HC / p.wavelength - this.middleEnergyProperty.value) <= C.TOLERANCE,
+      (p) => p.x >= 0 && p.x <= A.WIDTH && p.y >= 0 && p.y <= A.HEIGHT && this.isLaserPhoton(p),
     ).length;
   }
 
@@ -362,6 +403,7 @@ export class LaserModel implements TModel {
       p.reset();
     }
     this.rng = this.seed;
+    this.time = 0;
     this.clearParticles();
   }
 

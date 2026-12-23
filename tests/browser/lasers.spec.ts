@@ -178,3 +178,126 @@ for (const profile of ["default", "projector"]) {
     await expect.poll(readBands).toEqual(before);
   });
 }
+
+test("Advanced options controls are reachable and adjustable by keyboard inside the dialog", async ({ page }) => {
+  await page.goto("/?screens=2&ea");
+  const advanced = page.getByRole("button", { name: "Advanced options", exact: true });
+  await expect(advanced).toBeAttached();
+  await advanced.focus();
+  await page.keyboard.press("Enter");
+  const dialog = page.getByRole("dialog");
+  const checkbox = dialog.getByRole("checkbox", { name: "All stimulated transitions", exact: true });
+  const stimulation = dialog.getByRole("slider", { name: "Stimulation probability", exact: true });
+  await expect(checkbox).toBeChecked();
+  const tabTo = async (target: typeof checkbox) => {
+    for (let i = 0; i < 6; i++) {
+      if (await target.evaluate((element) => element === document.activeElement)) {
+        return;
+      }
+      await page.keyboard.press("Tab");
+    }
+    await expect(target).toBeFocused();
+  };
+  await tabTo(checkbox);
+  await page.keyboard.press("Space");
+  await expect(checkbox).not.toBeChecked();
+  await tabTo(stimulation);
+  await page.keyboard.press("End");
+  await expect(stimulation).toHaveAttribute("aria-valuenow", "1");
+});
+
+test("energy-level labels and lifetime rows stay apart when the levels are close", async ({ page }) => {
+  await page.goto("/?screens=2&ea");
+  const middle = page.getByRole("slider", { name: "Middle level above ground (eV)", exact: true });
+  const upper = page.getByRole("slider", { name: "Upper level above ground (eV)", exact: true });
+  await expect(middle).toBeAttached();
+  await middle.focus();
+  await page.keyboard.press("End");
+  await upper.focus();
+  await page.keyboard.press("Home");
+  await expect(middle).toHaveAttribute("aria-valuenow", "2.5");
+  await expect(upper).toHaveAttribute("aria-valuenow", "2.6");
+  await page.screenshot({ path: "test-results/close-levels.png" });
+  for (const label of [/^2\.[56]\s+eV$/, /^Lifetime$/]) {
+    const labels = page.locator("svg text").filter({ hasText: label });
+    await expect(labels).toHaveCount(2);
+    const boxes = (await Promise.all([labels.nth(0).boundingBox(), labels.nth(1).boundingBox()])).map((box) => {
+      expect(box).not.toBeNull();
+      return box ?? { x: 0, y: 0, width: 0, height: 0 };
+    });
+    boxes.sort((a, b) => a.y - b.y);
+    expect((boxes[0]?.y ?? 0) + (boxes[0]?.height ?? 0)).toBeLessThanOrEqual((boxes[1]?.y ?? 0) + 1);
+  }
+});
+
+test("the French pump panel keeps clear of the lamps and the sidebar at a three-digit rate", async ({ page }) => {
+  await page.goto("/?screens=2&locale=fr&ea");
+  const pump = page.getByRole("slider", { name: "Débit de pompage (photons/s)", exact: true });
+  await expect(pump).toBeAttached();
+  await pump.focus();
+  await page.keyboard.press("End");
+  const readPanel = () =>
+    page.evaluate(() => {
+      type Panel = Node & { left: number; right: number };
+      const view = window.phet.joist.sim.selectedScreenProperty.value.view;
+      const panel = view.children.find((node) => node.constructor.name.includes("LasersPanel")) as Panel;
+      return { left: panel.left, right: panel.right };
+    });
+  await expect.poll(async () => (await readPanel()).right).toBeCloseTo(646, 3);
+  await page.screenshot({ path: "test-results/pump-panel-fr.png" });
+  expect((await readPanel()).left).toBeGreaterThan(482);
+});
+
+test("One Atom draws a narrow pump beam", async ({ page }) => {
+  await page.goto("/?screens=1&ea");
+  const two = page.getByRole("radio", { name: "Two", exact: true });
+  await expect(two).toBeAttached();
+  await two.focus();
+  await page.keyboard.press("ArrowRight");
+  // Lamp View precedes Lower Transition, which has a Photons choice too.
+  await page.getByRole("radio", { name: "Photons", exact: true }).first().focus();
+  await page.keyboard.press("ArrowRight");
+  const pump = page.getByRole("slider", { name: "Pump rate (photons/s)", exact: true });
+  await pump.focus();
+  await page.keyboard.press("End");
+  await expect(pump).toHaveAttribute("aria-valuenow", "200");
+  const readBeam = () =>
+    page.evaluate(() => {
+      const view = window.phet.joist.sim.selectedScreenProperty.value.view as unknown as {
+        beam: { visible: boolean; width: number; centerX: number };
+      };
+      return { visible: view.beam.visible, width: view.beam.width, centerX: view.beam.centerX };
+    });
+  await expect.poll(async () => (await readBeam()).visible).toBe(true);
+  const beam = await readBeam();
+  expect(beam.width).toBeLessThan(50);
+  expect(beam.centerX).toBeCloseTo(315, 3);
+  await page.screenshot({ path: "test-results/one-atom-beam.png" });
+});
+
+test("the wave follows Step and stops with the model", async ({ page }) => {
+  await page.goto("/?screens=2&ea&lowerTransitionView=wave");
+  const pause = page.getByRole("button", { name: "Pause", exact: true });
+  await expect(pause).toBeAttached();
+  await pause.focus();
+  await page.keyboard.press("Enter");
+  // Render frames directly, with an amplitude that does not wait for the laser to start.
+  const waves = await page.evaluate(() => {
+    const view = window.phet.joist.sim.selectedScreenProperty.value.view as unknown as {
+      photons: { wave: { shape: { getSVGPath: () => string } } };
+      model: { horizontalPhotonsProperty: { value: number }; stepOnce: () => void };
+      step: (dt: number) => void;
+    };
+    const readWave = () => {
+      view.model.horizontalPhotonsProperty.value = 100;
+      view.step(0.1);
+      return view.photons.wave.shape.getSVGPath();
+    };
+    const paused = readWave();
+    const stillPaused = readWave();
+    view.model.stepOnce();
+    return { paused, stillPaused, stepped: readWave() };
+  });
+  expect(waves.stillPaused).toBe(waves.paused);
+  expect(waves.stepped).not.toBe(waves.paused);
+});
