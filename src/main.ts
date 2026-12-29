@@ -31,16 +31,16 @@ import { LasersPreferencesNode } from "./preferences/LasersPreferencesNode.js";
 onReadyToLaunch(() => {
   const stringManager = StringManager.getInstance();
 
-  // Simulation-specific preferences (wire query-parameter defaults when any are added).
+  // Simulation-specific preferences (initial values from the query parameters).
   const simPreferences = new LasersPreferencesModel(Tandem.ROOT.createTandem("preferences"));
 
   const screens = [
-    new OneAtomScreen({
+    new OneAtomScreen(simPreferences, {
       name: stringManager.getScreenNames().oneAtomStringProperty,
       tandem: Tandem.ROOT.createTandem("oneAtomScreen"),
       backgroundColorProperty: LasersColors.backgroundColorProperty,
     }),
-    new MultipleAtomsScreen({
+    new MultipleAtomsScreen(simPreferences, {
       name: stringManager.getScreenNames().multipleAtomsStringProperty,
       tandem: Tandem.ROOT.createTandem("multipleAtomsScreen"),
       backgroundColorProperty: LasersColors.backgroundColorProperty,

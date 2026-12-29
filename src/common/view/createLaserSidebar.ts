@@ -5,6 +5,7 @@
  * the advanced dialog trigger.
  */
 
+import type { TReadOnlyProperty } from "scenerystack/axon";
 import { HBox, type Node, VBox } from "scenerystack/scenery";
 import { Dialog } from "scenerystack/sim";
 import { StringManager } from "../../i18n/StringManager.js";
@@ -19,12 +20,17 @@ export type LaserSidebar = {
   readonly energyDiagram: EnergyDiagramNode;
 };
 
-export function createLaserSidebar(model: LaserModel, helpers: LaserControlHelpers, traversal: Node[]): LaserSidebar {
+export function createLaserSidebar(
+  model: LaserModel,
+  helpers: LaserControlHelpers,
+  traversal: Node[],
+  lifetimeBroadeningProperty: TReadOnlyProperty<boolean>,
+): LaserSidebar {
   const s = StringManager.getInstance().getLabStrings();
   const a11yControls = StringManager.getInstance().getSharedA11yStrings().controls;
   const { text, check, button, radios, group } = helpers;
 
-  const energyDiagram = new EnergyDiagramNode(model, traversal);
+  const energyDiagram = new EnergyDiagramNode(model, traversal, lifetimeBroadeningProperty);
   const levelGroup = group(
     s.levelsStringProperty,
     radios(

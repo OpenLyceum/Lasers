@@ -23,7 +23,7 @@ src/common/view/
   └─ EnergyDiagramNode.ts, PowerMeterNode.ts, PhotonWaveRenderer.ts, …
 
 src/Lasers{Colors,Constants,Namespace}.ts
-src/preferences/                 lasersQueryParameters (startup presets); LasersPreferencesModel / Node (empty)
+src/preferences/                 lasersQueryParameters (startup presets); LasersPreferencesModel / Node (`lifetimeBroadening`)
 src/i18n/                        en / es / fr via StringManager
 ```
 
@@ -32,17 +32,19 @@ settings) and extend `LaserScreenView`; no state is shared across screens.
 
 ## Query parameters
 
-Declared and documented in `src/preferences/lasersQueryParameters.ts`; all are `public`. They are
-startup presets, not live preferences: each already has a live control (Mirrors checkbox, Lower
-Transition radio buttons, the Advanced dialog's stimulation slider), so both screens pass them to
-`LaserModel` as `LaserModelOptions` and Reset All returns to them. Preferences → Simulation stays
-empty.
+Declared and documented in `src/preferences/lasersQueryParameters.ts`; all are `public`. The
+first three are startup presets, not live preferences: each already has a live control (Mirrors
+checkbox, Lower Transition radio buttons, the Advanced dialog's stimulation slider), so both screens
+pass them to `LaserModel` as `LaserModelOptions` and Reset All returns to them. `lifetimeBroadening`
+is a preference (Preferences → Simulation), because the play area has no control for it: it applies at
+once on both screens, only changes the drawing, and Reset All leaves it alone.
 
 | Parameter | Type | Default | Sets |
 |---|---|---|---|
 | `mirrors` | boolean | `false` | `mirrorsProperty` (on One Atom this also stops the seed lamp, which runs only with mirrors off) |
 | `lowerTransitionView` | `photons` \| `wave` | `photons` | `waveProperty` |
 | `stimulationProbability` | number in `RATES.STIMULATION_RANGE` (0–1) | `RATES.STIMULATION_DEFAULT` (0.2) | `stimulationProperty` |
+| `lifetimeBroadening` | boolean | `true` | `LasersPreferencesModel.lifetimeBroadeningProperty` → line blur in `EnergyDiagramNode` |
 
 Example: `?screens=2&mirrors=true&stimulationProbability=0.6`.
 

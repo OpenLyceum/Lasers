@@ -78,7 +78,8 @@ Population gauges count atoms on the ground, middle and upper levels at every st
 - Ideal two- or three-level atoms; no Doppler broadening, collisions or lineshape beyond the fixed
   ±0.05 eV match window.
 - Lifetime broadening drawn on the energy diagram is illustrative (softer, wider lines for shorter
-  τ), not a calibrated uncertainty in eV, and does not change the resonance window.
+  τ), not a calibrated uncertainty in eV, and does not change the resonance window. It can be turned
+  off in Preferences.
 - The cavity is two plane mirrors with the near-axis collimation
   of the upstream model, not an electromagnetic mode calculation. The "wave" view is a schematic
   whose amplitude grows as the square root of the internal photon count; beyond the right mirror it

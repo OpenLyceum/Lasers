@@ -58,6 +58,18 @@ const lasersQueryParameters = QueryStringMachine.getAll({
     isValidValue: (value: number) => RATES.STIMULATION_RANGE.contains(value),
     public: true,
   },
+  /**
+   * Whether an excited level's line blurs as its lifetime gets shorter. On by
+   * default. The blur illustrates lifetime broadening and changes nothing in the
+   * model, so turn it off for a class that has not met the idea and expects sharp
+   * levels. Also in Preferences → Simulation, since the play area has no control
+   * for it.
+   */
+  lifetimeBroadening: {
+    type: "boolean",
+    defaultValue: true,
+    public: true,
+  },
 });
 
 LasersNamespace.register("lasersQueryParameters", lasersQueryParameters);

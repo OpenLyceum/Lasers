@@ -432,6 +432,11 @@ export const LASER_ARTWORK_SETTINGS = {
 
 /** Settings for preferences/LasersPreferencesNode.ts. Layout lengths are in px; counts and ratios are dimensionless. */
 export const LASERS_PREFERENCES_NODE_SETTINGS = {
+  /** Control label font size (px). */
+  LABEL_FONT_SIZE: 14,
+  /** Font size (px) and line width (px) of the sentence that explains the control. */
+  DESCRIPTION_FONT_SIZE: 12,
+  DESCRIPTION_LINE_WRAP: 440,
   HEADER_FONT_SIZE: 18,
   /** VBox spacing between preference rows (px). */
   SPACING: 12, // px

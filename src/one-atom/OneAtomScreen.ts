@@ -15,6 +15,7 @@ import { Screen } from "scenerystack/sim";
 import type { Tandem } from "scenerystack/tandem";
 import { createOneAtomIcon } from "../common/LasersScreenIcons.js";
 import LasersColors from "../LasersColors.js";
+import type { LasersPreferencesModel } from "../preferences/LasersPreferencesModel.js";
 import lasersQueryParameters from "../preferences/lasersQueryParameters.js";
 import { OneAtomModel } from "./model/OneAtomModel.js";
 import { OneAtomKeyboardHelpContent } from "./view/OneAtomKeyboardHelpContent.js";
@@ -24,7 +25,7 @@ import { OneAtomScreenView } from "./view/OneAtomScreenView.js";
 type OneAtomScreenOptions = ScreenOptions & { tandem: Tandem };
 
 export class OneAtomScreen extends Screen<OneAtomModel, OneAtomScreenView> {
-  public constructor(options: OneAtomScreenOptions) {
+  public constructor(preferences: LasersPreferencesModel, options: OneAtomScreenOptions) {
     super(
       // Model factory — called once when the screen is first shown
       () =>
@@ -35,7 +36,7 @@ export class OneAtomScreen extends Screen<OneAtomModel, OneAtomScreenView> {
         }),
       // View factory — receives the model instance
       (model) =>
-        new OneAtomScreenView(model, {
+        new OneAtomScreenView(model, preferences.lifetimeBroadeningProperty, {
           tandem: options.tandem.createTandem("view"),
         }),
       optionize<OneAtomScreenOptions, EmptySelfOptions, ScreenOptions>()(

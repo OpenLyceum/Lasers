@@ -83,6 +83,8 @@
     }
   },
   "preferences": {
-    "title": "Simulation"
+    "title": "Simulation",
+    "lifetimeBroadening": "Estomper les niveaux d’énergie à courte durée de vie",
+    "lifetimeBroadeningDescription": "Plus la durée de vie d’un niveau est courte, moins son énergie est définie. Le flou est illustratif et n’est pas à l’échelle."
   }
 }

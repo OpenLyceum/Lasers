@@ -1,3 +1,4 @@
+import type { TReadOnlyProperty } from "scenerystack/axon";
 import { Vector2 } from "scenerystack/dot";
 import { Shape } from "scenerystack/kite";
 import {
@@ -44,7 +45,11 @@ export class LaserScreenView extends ScreenView {
   private readonly energyDiagram: EnergyDiagramNode;
   private readonly photons: PhotonWaveRenderer;
 
-  public constructor(model: LaserModel, options?: ScreenViewOptions) {
+  public constructor(
+    model: LaserModel,
+    lifetimeBroadeningProperty: TReadOnlyProperty<boolean>,
+    options?: ScreenViewOptions,
+  ) {
     const s = StringManager.getInstance().getLabStrings();
     const { controls: a11yControls, responses: a11yResponses } = StringManager.getInstance().getSharedA11yStrings();
     const screenSummaryContent = options?.screenSummaryContent ?? new LasersScreenSummaryContent(model);
@@ -215,7 +220,7 @@ export class LaserScreenView extends ScreenView {
     });
     this.addChild(this.warning);
 
-    const sidebar = createLaserSidebar(model, helpers, traversal);
+    const sidebar = createLaserSidebar(model, helpers, traversal, lifetimeBroadeningProperty);
     this.energyDiagram = sidebar.energyDiagram;
     this.addChild(sidebar.node);
 

@@ -83,6 +83,8 @@
     }
   },
   "preferences": {
-    "title": "Simulation"
+    "title": "Simulation",
+    "lifetimeBroadening": "Blur short-lived energy levels",
+    "lifetimeBroadeningDescription": "The shorter a level’s lifetime, the less certain its energy. The blur is an illustration and is not to scale."
   }
 }

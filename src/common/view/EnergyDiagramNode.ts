@@ -19,7 +19,16 @@ const labelOffset = (levelGap: number, minSpacing: number, isUpper: boolean): nu
 /** Standard vertical SceneryStack sliders with energy-line thumbs: pointer and keyboard share one Property. */
 export class EnergyDiagramNode extends Node {
   private readonly populations = [new Path(null), new Path(null), new Path(null)];
-  public constructor(privateModel: LaserModel, traversal: Node[]) {
+  /**
+   * @param privateModel
+   * @param traversal - receives the sliders in tab order
+   * @param lifetimeBroadeningProperty - whether a shorter lifetime blurs a level's line
+   */
+  public constructor(
+    privateModel: LaserModel,
+    traversal: Node[],
+    lifetimeBroadeningProperty: TReadOnlyProperty<boolean>,
+  ) {
     super();
     const m = privateModel;
     const s = StringManager.getInstance().getLabStrings();
@@ -70,11 +79,11 @@ export class EnergyDiagramNode extends Node {
       const color = index === 0 ? Colors.laserColorProperty : Colors.pumpColorProperty;
       const lifetime = index === 0 ? m.middleLifetimeProperty : m.highLifetimeProperty;
       const band = new Rectangle(D.LINE_START, -D.BAND_HALF_HEIGHT, D.LINE_END - D.LINE_START, 2 * D.BAND_HALF_HEIGHT);
-      Multilink.multilink([color, lifetime], (levelColor, tau) => {
+      Multilink.multilink([color, lifetime, lifetimeBroadeningProperty], (levelColor, tau, broadened) => {
         // Compress the inverse-lifetime range to make broadening visible at this educational time scale.
-        const fraction = Math.sqrt(
-          (1 / tau - 1 / lifetime.range.max) / (1 / lifetime.range.min - 1 / lifetime.range.max),
-        );
+        const fraction = broadened
+          ? Math.sqrt((1 / tau - 1 / lifetime.range.max) / (1 / lifetime.range.min - 1 / lifetime.range.max))
+          : 0;
         const width = D.MINIMUM_LINE_WIDTH + (D.MAXIMUM_LINE_WIDTH - D.MINIMUM_LINE_WIDTH) * fraction;
         const gradient = new LinearGradient(0, -D.BAND_HALF_HEIGHT, 0, D.BAND_HALF_HEIGHT);
         for (let i = 0; i <= D.GRADIENT_INTERVALS; i++) {

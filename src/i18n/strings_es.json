@@ -83,6 +83,8 @@
     }
   },
   "preferences": {
-    "title": "Simulación"
+    "title": "Simulación",
+    "lifetimeBroadening": "Difuminar los niveles de energía de vida corta",
+    "lifetimeBroadeningDescription": "Cuanto más corta es la vida media de un nivel, menos definida es su energía. El difuminado es ilustrativo y no está a escala."
   }
 }

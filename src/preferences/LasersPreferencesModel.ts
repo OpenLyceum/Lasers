@@ -2,26 +2,28 @@
  * LasersPreferencesModel.ts
  *
  * Model for the simulation-specific preferences shown in Preferences →
- * Simulation. Currently empty: the sim's query parameters (`mirrors`,
- * `lowerTransitionView`, `stimulationProbability`) are startup presets read by
- * both screens, because the play area already has live controls for each.
- * Add Properties here when the sim gains real preferences.
- * The constructor keeps an optional tandem so main.ts can pass one without
- * changing call sites when preferences are added later.
+ * Simulation. Each preference Property takes its initial value from the
+ * corresponding query parameter in lasersQueryParameters. Reset All leaves
+ * preferences alone. The other query parameters only preset play-area controls.
  */
 
+import { BooleanProperty } from "scenerystack/axon";
 import type { Tandem } from "scenerystack/tandem";
 import LasersNamespace from "../LasersNamespace.js";
-import "./lasersQueryParameters.js";
+import lasersQueryParameters from "./lasersQueryParameters.js";
 
 export class LasersPreferencesModel {
-  // biome-ignore lint/complexity/noUselessConstructor: tandem reserved for future preference Properties
-  public constructor(_tandem?: Tandem) {
-    // No sim-specific preferences yet.
+  /** Whether an excited level's line blurs as its lifetime gets shorter (illustrative only). */
+  public readonly lifetimeBroadeningProperty: BooleanProperty;
+
+  public constructor(tandem?: Tandem) {
+    this.lifetimeBroadeningProperty = new BooleanProperty(lasersQueryParameters.lifetimeBroadening, {
+      ...(tandem && { tandem: tandem.createTandem("lifetimeBroadeningProperty") }),
+    });
   }
 
   public reset(): void {
-    // No-op until preferences are added.
+    this.lifetimeBroadeningProperty.reset();
   }
 }
 
