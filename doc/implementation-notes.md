@@ -86,7 +86,7 @@ Example: `?screens=2&mirrors=true&stimulationProbability=0.6`.
 ## Testing
 
 - `tests/LaserModel.test.ts` — deterministic model scenarios: absorption within `±0.05 eV`,
-  stimulated emission direction and cascade rules, spontaneous lifetime sampling, `(R/100)²`
+  stimulated emission direction and cascade rules, spontaneous lifetime sampling, `R/100`
   output-mirror reflection, emission beside a mirror, output filtering, lasing (`40`) and overload
   (`300`) thresholds, photon visibility by source, pause/step determinism, reset, and the query-parameter startup presets surviving reset.
 - `tests/memory-leak.test.ts` — WeakRef/GC disposal checks on `LaserModel` (single and multiple),

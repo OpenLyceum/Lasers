@@ -39,6 +39,28 @@ describe("PhET source scenarios", () => {
     expect(a.level).toBe(0);
     m.dispose();
   });
+  it("drops a stimulated upper-level atom to the level that matches the emitted energy", () => {
+    const upperToMiddle = PHYSICS.HC / (PHYSICS.HC / WAVELENGTH.PUMP_DEFAULT - PHYSICS.HC / WAVELENGTH.SEED_DEFAULT);
+    for (const [wavelength, landing] of [
+      [upperToMiddle, 1],
+      [WAVELENGTH.PUMP_DEFAULT, 0],
+    ] as const) {
+      const m = new LaserModel(false);
+      m.threeLevelsProperty.value = true;
+      m.allStimulatedProperty.value = true;
+      m.stimulationProperty.value = 1;
+      const a = m.atoms[0]!;
+      m.interact(a, m.addPhoton(a.x, a.y, 0, WAVELENGTH.PUMP_DEFAULT, "seed"));
+      expect(a.level).toBe(2);
+      m.interact(a, m.addPhoton(a.x, a.y, 0, wavelength, "seed"));
+      const emitted = m.photons.at(-1)!;
+      expect(emitted.wavelength).toBe(wavelength);
+      expect(a.level).toBe(landing);
+      // A middle-level atom needs a lifetime, or it would decay at once.
+      expect(a.remaining > 0).toBe(landing === 1);
+      m.dispose();
+    }
+  });
   it("spontaneously cascades upper to middle to ground", () => {
     const m = new LaserModel(false);
     m.threeLevelsProperty.value = true;
@@ -175,14 +197,14 @@ describe("mirrors and output power", () => {
     m.dispose();
   });
 
-  it("applies the reflectivity value twice at the right mirror", () => {
+  it("reflects the stated fraction of photons at the right mirror", () => {
     const m = createCavity(50);
     const photons = Array.from({ length: 4000 }, () => m.addPhoton(299.5, 40, 0, WAVELENGTH.SEED_DEFAULT, "atom"));
     m.stepOnce();
     const reflected = photons.filter((p) => p.vx < 0).length / photons.length;
-    expect(m.rightReflectionProbability).toBe(0.25);
-    expect(reflected).toBeGreaterThan(0.22);
-    expect(reflected).toBeLessThan(0.28);
+    expect(m.rightReflectionProbability).toBe(0.5);
+    expect(reflected).toBeGreaterThan(0.47);
+    expect(reflected).toBeLessThan(0.53);
     m.dispose();
   });
 

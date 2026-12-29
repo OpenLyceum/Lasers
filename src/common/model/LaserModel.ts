@@ -112,11 +112,11 @@ export class LaserModel implements TModel {
   }
 
   /**
-   * Fraction of photons that the right mirror reflects. The legacy collision expert calls the
-   * stochastic reflection strategy twice, so the control's value applies twice.
+   * Fraction of photons that the right mirror reflects: the control's value, as its label says.
+   * The Java original sampled it twice, giving its square; see doc/upstream.md.
    */
   public get rightReflectionProbability(): number {
-    return this.mirrorsProperty.value ? (this.reflectivityProperty.value / 100) ** 2 : 0;
+    return this.mirrorsProperty.value ? this.reflectivityProperty.value / 100 : 0;
   }
 
   private clearParticles(): void {
@@ -208,8 +208,8 @@ export class LaserModel implements TModel {
       this.reflectPhoton(emitted, atom.x, atom.y + A.STIMULATED_Y_NUDGE);
       photon.x = atom.x + Math.cos(angle) * A.STIMULATED_OFFSET;
       photon.y = atom.y + Math.sin(angle) * A.STIMULATED_OFFSET;
-      // Upstream AtomicState deliberately goes to ground even for an upper transition.
-      this.transition(atom, 0);
+      // Land on the level this photon energy leads to. (The Java original always went to ground.)
+      this.transition(atom, level);
       return false;
     }
     return false;

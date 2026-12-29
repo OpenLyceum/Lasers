@@ -48,6 +48,7 @@ None. This sim follows the template, the compliance audit and the skill probes w
 
 Deliberate departures from fleet conventions, kept here to explain them. No Baton check reads this section; exemptions a check needs stay under Compliance carve-outs.
 
+- **Physics departures from the Java original** (decided 2026-12-28): the right mirror reflects R/100, not (R/100)², and a stimulated atom drops to the level matching the emitted photon. Reasons in [`doc/upstream.md`](doc/upstream.md#deliberate-physics-departures); do not "restore" the originals.
 - **`assets/`:** contains reference imagery beyond the usual `public/icons/` set; documented in `assets/README.md`.
 
 ## Accessibility

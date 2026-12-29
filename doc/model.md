@@ -51,9 +51,8 @@ positions are apparatus units, not metres.
   photon disappears.
 - **Stimulated emission.** Otherwise, if the atom is excited and the photon matches a downward gap
   within ±0.05 eV, then with the stimulation probability (default 0.2) the atom emits a copy of
-  the photon in the same direction and returns to the ground level. By default any lower level can
-  be stimulated; the advanced option restricts it to the adjacent level. As in the Java original,
-  an atom stimulated from the upper level drops straight to ground.
+  the photon in the same direction and drops to the level that gap leads to, so energy is conserved.
+  By default any lower level can be stimulated; the advanced option restricts it to the adjacent level.
 - **Spontaneous decay.** On entering an excited level the atom draws a lifetime τ√(−ln U) (U
   uniform on (0, 1]) from that level's lifetime control. When it expires the atom drops one level
   and emits a photon of that gap's wavelength: along the cavity axis (left or right) with
@@ -61,7 +60,7 @@ positions are apparatus units, not metres.
 - **Ground recovery.** After reaching the ground level an atom ignores photons for 0.2 s of
   simulation time, so the ground state is not refilled instantly.
 - **Mirrors.** With mirrors on, the left mirror reflects every photon. The right mirror reflects
-  with probability (R/100)², because the Java model sampled reflectivity twice; transmitted near-axis
+  with probability R/100; transmitted near-axis
   photons on the middle→ground transition are counted as output. A photon emitted beside a mirror is
   reflected or transmitted by it like any other. A reflected photon within 3° of the axis is made exactly horizontal.
 - **Internal photons and overload.** The power meter's internal bar counts photons inside the
@@ -80,10 +79,10 @@ Population gauges count atoms on the ground, middle and upper levels at every st
   ±0.05 eV match window.
 - Lifetime broadening drawn on the energy diagram is illustrative (softer, wider lines for shorter
   τ), not a calibrated uncertainty in eV, and does not change the resonance window.
-- The cavity is two plane mirrors with the double reflectivity sampling and near-axis collimation
+- The cavity is two plane mirrors with the near-axis collimation
   of the upstream model, not an electromagnetic mode calculation. The "wave" view is a schematic
   whose amplitude grows as the square root of the internal photon count; beyond the right mirror it
-  is scaled by √(1 − (R/100)²), the square root of the transmitted fraction. It runs on model time.
+  is scaled by √(1 − R/100), the square root of the transmitted fraction. It runs on model time.
 - Photon colours follow wavelength; ultraviolet and infrared use symbolic colours. Atom colour
   encodes level.
 

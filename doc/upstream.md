@@ -20,7 +20,7 @@ Original Java Lasers and shared quantum code: Copyright 2002–2012 University o
 | QuantumConfig / AtomicState | Resonance tolerance 0.05 eV; absorption before stimulation; stimulation probability 0.2; optional restriction to adjacent stimulated transitions |
 | StateLifetimeManager | Lifetime sqrt(-ln(U)) times lifetime parameter; spontaneous cascades to next lower state; 10% horizontal emission bias |
 | LaserAtom | 200 ms ground-state recovery after a downward transition |
-| PhotonMirrorCollisonExpert | Left full mirror, right adjustable mirror; preserve double reflectivity sampling and near-horizontal collimation |
+| PhotonMirrorCollisonExpert | Left full mirror, right adjustable mirror; near-horizontal collimation preserved, double reflectivity sampling not (see below) |
 | LaserModel / Kaboom | Population counts, near-horizontal lower-transition photon count, lasing threshold 40 and overload threshold 300 |
 | UniversalLaserControlPanel | Two/three levels, mirrors, upper-state visibility, lamp photon/beam view, lower-transition photon/wave view |
 | Energy monitor | Adjustable energy levels and both lifetimes; live population readout |
@@ -30,11 +30,22 @@ Original Java Lasers and shared quantum code: Copyright 2002–2012 University o
 
 ## Numerical and presentation choices
 
-The Java model advances 12 model ms at 25 fps. The port maps this to 300 model ms per real second and 150 apparatus units/s photon speed. Fixed 1/120 s substeps replace Java frame stepping; squared-log lifetimes and mirror double sampling are preserved. The Java ground-state recovery thread becomes a simulation-time timer so pause and deterministic replay work consistently. Positions use apparatus units, not physical cavity metres.
+The Java model advances 12 model ms at 25 fps. The port maps this to 300 model ms per real second and 150 apparatus units/s photon speed. Fixed 1/120 s substeps replace Java frame stepping; squared-log lifetimes are preserved. The Java ground-state recovery thread becomes a simulation-time timer so pause and deterministic replay work consistently. Positions use apparatus units, not physical cavity metres.
 
 Energy-level lines are draggable thumbs of accessible SceneryStack vertical sliders. Energy readouts occupy a separate column on the left; lifetime controls sit on the right. Shorter excited-state lifetimes broaden and soften the corresponding line using an SVG gradient. This is an illustrative, visually compressed inverse-lifetime relationship, not a calibrated uncertainty in eV, and does not change the model's resonance tolerance or energy. Ground energy is displayed relative to zero; middle and upper sliders use non-overlapping ranges to preserve ordering. Styling and artwork are rendered in SceneryStack, with new accessibility and localized controls. Legacy developer view options (photon diameter, comet shape, pair separation, background color and profiling) are not reproduced. Photon colors follow wavelength; UV and infrared use symbolic blue and purple. Atom colors encode state. The power readout counts outgoing near-axis lower-transition photons per second rather than a calibrated watt value.
 
 Automated source-scenario tests check transition rules, constants, deterministic transport, and population inversion. They do not constitute a side-by-side execution comparison with the original Java app; exact stochastic trajectory equivalence is not claimed.
+
+## Deliberate physics departures
+
+Both were decided on 2026-12-28, because the original contradicts what the screen tells students.
+
+| Behavior | Java original | This port | Reason |
+| --- | --- | --- | --- |
+| Right-mirror reflectivity | Samples the reflection strategy twice, so a setting R reflects (R/100)² of the photons: 25% at 50% | Reflects R/100 | The control is labelled "reflectivity" and its help text says "fraction of photons reflected" |
+| Stimulated emission from the upper level | The atom always drops to ground, even when it emits only the upper → middle energy | The atom drops to the level that matches the emitted photon | Energy is conserved, and the atom follows the energy diagram |
+
+At the default and full settings (R = 100%) the mirror is unchanged. Below 100% it reflects more than the original did, so the cavity lases at lower settings.
 
 ## Apparatus artwork
 
