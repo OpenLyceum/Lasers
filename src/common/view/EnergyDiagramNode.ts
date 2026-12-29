@@ -150,6 +150,7 @@ export class EnergyDiagramNode extends Node {
             ? a11yControls.middleLifetimeHelpTextStringProperty
             : a11yControls.highLifetimeHelpTextStringProperty,
         keyboardStep: 1,
+        shiftKeyboardStep: 1,
       });
       const energyProperty = new DerivedProperty(
         [property],
